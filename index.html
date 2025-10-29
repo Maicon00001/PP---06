@@ -1,0 +1,2703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Processo Penal (Questões 1-100)</title>
+    <!-- Inclui Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inclui Chart.js para gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Inclui a fonte Inter do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+            color: #1f2937; /* text-gray-800 */
+        }
+        /* Estilos personalizados para botões de opção */
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+            border-width: 1px; /* Garante borda padrão */
+            background-color: white;
+            border-color: #d1d5db; /* border-gray-300 */
+            border-radius: 0.375rem; /* rounded-md */
+            padding: 0.75rem; /* p-3 */
+            margin-top: 0.5rem; /* my-2 */
+            margin-bottom: 0.5rem; /* my-2 */
+            text-align: left;
+            width: 100%;
+        }
+        .option-btn:hover:not(.disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #60a5fa; /* hover:border-blue-400 */
+            background-color: #eff6ff; /* hover:bg-blue-50 */
+        }
+        /* Estilo para resposta correta */
+        .correct {
+            background-color: #dcfce7 !important; /* green-100 */
+            color: #166534 !important; /* green-800 */
+            border-color: #22c55e !important; /* green-500 */
+            font-weight: 600;
+        }
+        /* Estilo para resposta incorreta selecionada pelo usuário */
+        .incorrect-selected {
+            background-color: #fee2e2 !important; /* red-100 */
+            color: #991b1b !important; /* red-800 */
+            border-color: #ef4444 !important; /* red-500 */
+        }
+        /* Estilo para botão desabilitado */
+        .disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+            background-color: #f9fafb; /* gray-50 */
+            color: #6b7280; /* text-gray-500 */
+        }
+        /* Estilos para a área de explicação (inicialmente oculta) */
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out, margin 0.5s ease-out;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: 0;
+            border-left-width: 4px;
+            border-radius: 0 0.5rem 0.5rem 0; /* Borda arredondada à direita */
+            background-color: #f9fafb; /* bg-gray-50 */
+            border-color: #60a5fa; /* border-blue-400 */
+            color: #374151; /* text-gray-700 */
+        }
+        /* Estilos para exibir a área de explicação */
+        .explanation.show {
+            max-height: 1000px; /* Altura suficiente para o conteúdo */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+            margin-top: 1rem;
+        }
+        /* Estilos para a tabela de revisão */
+        #review-table th, #review-table td {
+            border: 1px solid #e5e7eb; /* gray-200 */
+            padding: 0.75rem; /* p-3 */
+            text-align: left;
+            vertical-align: top;
+        }
+        #review-table th {
+            background-color: #f9fafb; /* gray-50 */
+            font-weight: 600;
+            color: #374151; /* text-gray-700 */
+        }
+        #review-table td {
+             font-size: 0.875rem; /* text-sm */
+        }
+        .correct-text { color: #16a34a; font-weight: 600; } /* text-green-600 */
+        .incorrect-text { color: #dc2626; font-weight: 600; } /* text-red-600 */
+
+        /* Loading indicator styles */
+        .loader {
+            border: 4px solid #f3f3f3; /* Light grey */
+            border-top: 4px solid #3b82f6; /* Blue */
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Highlight specific terms in transcription */
+        .highlight-article {
+            background-color: #fef9c3; /* yellow-100 */
+            padding: 0.1rem 0.2rem;
+            border-radius: 0.2rem;
+            font-weight: 600;
+            color: #713f12; /* yellow-800 */
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <header class="text-center mb-10">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">Quiz: Processo Penal (Questões 1-100)</h1>
+            <p class="text-base sm:text-lg text-gray-600 mt-2">Teste seus conhecimentos sobre o Código de Processo Penal (Art. 251-274).</p>
+        </header>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="text-center py-10">
+            <div class="loader"></div>
+            <p class="text-gray-500">Carregando questões...</p>
+        </div>
+
+        <!-- Container do Quiz (inicialmente oculto) -->
+        <div id="quiz-container" class="hidden space-y-6">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </div>
+
+        <!-- Botão Finalizar -->
+        <div id="finish-button-container" class="hidden mt-10 text-center">
+            <button id="finish-btn" class="bg-blue-600 text-white font-semibold py-3 px-6 sm:px-8 rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                Finalizar e Ver Resultado
+            </button>
+            <p id="progress-text" class="text-sm text-gray-500 mt-2">Responda todas as questões para finalizar.</p>
+        </div>
+
+        <!-- Container dos Resultados (inicialmente oculto) -->
+        <div id="results-container" class="hidden mt-12 bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-center text-gray-900">Seu Desempenho</h2>
+            <!-- Resumo do Score -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center mb-6">
+                <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                    <p class="text-xs sm:text-sm font-semibold text-green-700 uppercase tracking-wider">Acertos</p>
+                    <p id="correct-count" class="text-2xl sm:text-3xl font-bold text-green-600 mt-1">0</p>
+                </div>
+                <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                    <p class="text-xs sm:text-sm font-semibold text-red-700 uppercase tracking-wider">Erros</p>
+                    <p id="incorrect-count" class="text-2xl sm:text-3xl font-bold text-red-600 mt-1">0</p>
+                </div>
+                <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="text-xs sm:text-sm font-semibold text-blue-700 uppercase tracking-wider">Percentual</p>
+                    <p id="percentage" class="text-2xl sm:text-3xl font-bold text-blue-600 mt-1">0%</p>
+                </div>
+                <div class="p-4 bg-purple-50 rounded-lg border border-purple-200">
+                    <p class="text-xs sm:text-sm font-semibold text-purple-700 uppercase tracking-wider">Tempo Total</p>
+                    <p id="time-taken" class="text-2xl sm:text-3xl font-bold text-purple-600 mt-1">00:00:00</p>
+                </div>
+            </div>
+             <!-- Tempo Médio -->
+             <div class="text-center text-gray-600 mb-8">
+                <p><strong>Tempo médio por questão:</strong> <span id="avg-time">0</span> segundos</p>
+            </div>
+
+            <!-- Análise de Desempenho (Gráfico e Texto) -->
+            <div id="analysis-container" class="mt-10 mb-8">
+                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center text-gray-800">Análise de Desempenho por Tópico</h3>
+                <!-- Container do Gráfico -->
+                <div class="w-full h-96 relative mb-6"> <!-- Altura ajustada -->
+                     <canvas id="performanceChart"></canvas>
+                     <p class="text-xs text-center text-gray-500 mt-2">(Obs.: Gráfico de barras utilizado para melhor comparação entre tópicos.)</p>
+                </div>
+                <!-- Análise Textual (Pontos Fortes/Fracos) -->
+                <div id="strengths-weaknesses" class="mt-6 text-sm sm:text-base">
+                    <!-- Conteúdo inserido via JS -->
+                </div>
+            </div>
+
+            <!-- Revisão das Questões Erradas -->
+            <div id="wrong-answers-review" class="mt-8 text-left">
+                <h3 class="text-xl sm:text-2xl font-bold mb-4 border-b border-gray-300 pb-2 text-gray-800">Revisão das Questões Erradas</h3>
+                <div id="wrong-answers-content" class="space-y-6">
+                     <!-- Conteúdo inserido via JS -->
+                </div>
+            </div>
+
+             <!-- Tabela Resumo (Simulando Planilha) -->
+            <div id="summary-table-container" class="mt-10">
+                <h3 class="text-xl sm:text-2xl font-bold mb-4 text-center text-gray-800">Resumo das Respostas (Formato Planilha)</h3>
+                <div class="overflow-x-auto shadow rounded-lg border border-gray-200">
+                    <table id="review-table" class="min-w-full bg-white">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <!-- (A) Pergunta -->
+                                <th class="w-4/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pergunta (Início)</th>
+                                <!-- (B) Resposta Assinalada e Resposta Correta -->
+                                <th class="w-3/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sua Resposta</th>
+                                <th class="w-3/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Resposta Correta</th>
+                                <!-- (C) Acertou -->
+                                <th class="w-1/12 px-4 py-2 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Acertou</th>
+                                <!-- (D) Tópico -->
+                                <th class="w-1/12 px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tópico</th>
+                            </tr>
+                        </thead>
+                        <tbody id="review-table-body" class="bg-white divide-y divide-gray-200">
+                            <!-- Linhas inseridas via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+             <!-- Botão Reiniciar -->
+             <div class="mt-10 text-center">
+                 <button id="restart-btn" class="bg-gray-500 text-white font-semibold py-3 px-6 sm:px-8 rounded-lg shadow-md hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-colors duration-300">
+                     Reiniciar Quiz
+                 </button>
+             </div>
+
+        </div> <!-- Fim Results Container -->
+    </div> <!-- Fim Container Principal -->
+
+    <script>
+        // Data extracted and parsed from the provided 'PP - 06' (Google Doc) file
+        const quizData = [
+            {
+                questionNumber: 1,
+                question: "Durante uma sessão do Tribunal do Júri na comarca de Campinas, presidida pelo Juiz Dr. Mário, iniciou-se uma briga entre familiares da vítima e do acusado nas galerias do plenário, gerando grande tumulto e risco à segurança dos presentes. Para restabelecer a normalidade e garantir a continuidade dos trabalhos, Dr. Mário, conforme prerrogativa expressa no Art. 251 do Código de Processo Penal, poderá:",
+                options: {
+                    A: "Determinar a prisão em flagrante de todos os envolvidos na briga, sem necessidade de intervenção policial.",
+                    B: "Suspender a sessão e requisitar ao Tribunal de Justiça o desaforamento do julgamento.",
+                    C: "Avocar para si a investigação do ocorrido, instaurando inquérito judicial sumário.",
+                    D: "Requisitar o auxílio da força pública para conter o tumulto e manter a ordem.",
+                    E: "Nomear um interventor judicial para administrar a segurança do Fórum durante a sessão.",
+                    F: "Determinar a retirada apenas do acusado do plenário, prosseguindo o julgamento sem sua presença."
+                },
+                correctAnswer: "D",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 251 CPP",
+                    transcription: "Art. 251. Ao juiz incumbirá prover à regularidade do processo e manter a ordem no curso dos respectivos atos, <span class=\"highlight-article\">PODENDO</span>, para tal fim, requisitar a <span class=\"highlight-article\">FORÇA PÚBLICA</span>.",
+                    justification: "Conforme o Art. 251, o juiz possui o poder de polícia administrativo para \"manter a ordem\" durante os atos processuais, podendo requisitar a \"força pública\" (policial) para conter o tumulto. As demais alternativas, como desaforamento (B) ou instauração de inquérito judicial (C), são institutos distintos, e a retirada do réu (F) é outra atribuição específica (Art. 497, VI).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 2,
+                question: "Dr. Augusto, Juiz de Direito, verificou que, em um processo criminal sob sua jurisdição, o perito judicial nomeado, Dr. Carlos, é seu irmão (parente consanguíneo em segundo grau na linha colateral). Nos termos do Art. 252, inciso I, do CPP, Dr. Augusto:",
+                options: {
+                    A: "Poderá continuar no processo, pois o impedimento por parentesco com perito só se aplica até o primeiro grau.",
+                    B: "Deverá declarar-se suspeito, por existir vínculo familiar com um auxiliar da justiça.",
+                    C: "Não poderá exercer jurisdição no processo, configurando causa de impedimento.",
+                    D: "Poderá continuar no processo, desde que o perito Dr. Carlos seja substituído.",
+                    E: "Deverá consultar as partes sobre a possibilidade de continuar presidindo o feito.",
+                    F: "Não poderá exercer jurisdição, a menos que o parentesco seja por afinidade."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, I CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span> exercer jurisdição no processo em que: I - Tiver funcionado seu cônjuge ou parente, consanguíneo ou afim, em linha reta ou colateral <span class=\"highlight-article\">ATÉ</span> o <span class=\"highlight-article\">3° GRAU</span>, inclusive, como ... perito;",
+                    justification: "O Art. 252, I, estabelece o impedimento (que veda o exercício da jurisdição) do juiz cujo parente até 3º grau (irmão é 2º grau) funcionou como perito (classificado como auxiliar da justiça), não se tratando de suspeição (B).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 3,
+                question: "Conforme expressa disposição do Art. 252 do CPP, o juiz NÃO poderá exercer jurisdição no processo em que:",
+                options: {
+                    A: "For amigo íntimo do advogado de defesa.",
+                    B: "Tiver funcionado como juiz de outra instância, pronunciando-se, de fato ou de direito, sobre a questão.",
+                    C: "Seu cônjuge for inimigo capital do réu.",
+                    D: "Tiver aconselhado a vítima sobre seus direitos antes do início do processo.",
+                    E: "For credor ou devedor do assistente de acusação.",
+                    F: "Seu primo (parente em 4º grau) for o promotor de justiça atuante no caso."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, III CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span> exercer jurisdição no processo em que: [...] III- Tiver funcionado como <span class=\"highlight-article\">juiz de outra instância</span>, pronunciando-se, de fato ou de direito, sobre a questão;",
+                    justification: "O Art. 252, III, prevê como causa de impedimento (não poder exercer jurisdição) o fato de o juiz ter funcionado em outra instância sobre a questão. As opções A, D, E são causas de suspeição (Art. 254). O primo (F) é 4º grau, e o impedimento/suspeição vai até o 3º grau.",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 4,
+                question: "Dra. Helena, magistrada, ao analisar um processo, constatou que ela própria havia atuado anteriormente naquele mesmo feito como membro do Ministério Público, antes de ingressar na magistratura. De acordo com o Art. 252, inciso II, do CPP, Dra. Helena está:",
+                options: {
+                    A: "Suspeita para julgar o processo, devendo comunicar as partes.",
+                    B: "Impedida de exercer jurisdição no processo.",
+                    C: "Apta a julgar, pois sua função anterior não interfere na imparcialidade judicial.",
+                    D: "Impedida, mas apenas se sua atuação como promotora tiver resultado na pronúncia do réu.",
+                    E: "Suspeita, podendo ser recusada por qualquer das partes.",
+                    F: "Apta a julgar, desde que sua atuação como promotora tenha ocorrido há mais de dois anos."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, II CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span> exercer jurisdição no processo em que: [...] II - Ele próprio houver desempenhado qualquer dessas funções [órgão do Ministério Público] ou servido como testemunha;",
+                    justification: "Conforme o Art. 252, II, o juiz está impedido (e não suspeito - A, E) de exercer jurisdição se já atuou no feito como órgão do Ministério Público, sendo uma vedação objetiva.",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 5,
+                question: "Dr. Ricardo, Juiz de Direito, percebe que o réu em um processo criminal é seu tio (irmão de sua mãe, parente consanguíneo em terceiro grau na linha colateral). Nos termos do Art. 252, inciso IV, do CPP, Dr. Ricardo:",
+                options: {
+                    A: "Está suspeito para julgar o feito, por vínculo familiar próximo.",
+                    B: "Está impedido de exercer jurisdição no processo, pois o réu é seu parente dentro do limite legal.",
+                    C: "Pode exercer a jurisdição, pois o impedimento por parentesco com a parte limita-se à linha reta.",
+                    D: "Pode exercer a jurisdição, pois o impedimento por parentesco com a parte limita-se ao segundo grau.",
+                    E: "Deve consultar o réu sobre eventual constrangimento antes de decidir se atuará no feito.",
+                    F: "Está suspeito, mas pode continuar no processo se nenhuma das partes o recusar."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, IV CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span> exercer jurisdição no processo em que: [...] IV - Ele próprio ou seu cônjuge ou parente, consanguíneo ou afim em linha reta ou colateral <span class=\"highlight-article\">ATÉ o 3º GRAU</span>, inclusive, for parte ou diretamente interessado no feito.",
+                    justification: "O Art. 252, IV, estabelece o impedimento se o juiz for parente colateral da parte (réu) até o 3º grau (tio é 3º grau), não se tratando de suspeição (A, F).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 6,
+                question: "Em um julgamento realizado por uma Turma Recursal Criminal (juízo coletivo), atuam os Juízes Dr. Fábio e Dra. Lúcia. Descobre-se que Dr. Fábio é casado com a irmã de Dra. Lúcia (são cunhados, parentes por afinidade em segundo grau na linha colateral). Conforme o Art. 253 do CPP:",
+                options: {
+                    A: "Ambos podem servir no mesmo processo, pois o impedimento do Art. 253 não se aplica a parentes por afinidade.",
+                    B: "Ambos não podem servir no mesmo processo, pois são parentes por afinidade dentro do terceiro grau.",
+                    C: "Podem servir no mesmo processo, pois o impedimento do Art. 253 limita-se a parentes consanguíneos.",
+                    D: "Podem atuar no mesmo órgão colegiado (Turma Recursal), mas não podem ser sorteados para julgar o mesmo recurso ou processo.",
+                    E: "Apenas o juiz mais antigo na Turma pode servir no processo, devendo o outro ser substituído.",
+                    F: "O impedimento só ocorreria se fossem parentes consanguíneos (irmãos, por exemplo)."
+                },
+                correctAnswer: "D",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 253 CPP",
+                    transcription: "Art. 253. Nos <span class=\"highlight-article\">JUÍZOS COLETIVOS</span>, não poderão servir no <span class=\"highlight-article\">MESMO PROCESSO</span> os juízes que forem entre si parentes, consanguíneos ou afins... <span class=\"highlight-article\">ATÉ o 3º GRAU</span>, inclusive.",
+                    justification: "Cunhados (afinidade, 2º grau) se enquadram no limite de 3º grau do Art. 253 (refutando A, C, F). A vedação, conforme a nota \"ATENÇÃO!\" no PDF (p. 3), impede-os de servir no \"mesmo processo\" (julgando o mesmo recurso), mas não de funcionar no \"mesmo tribunal\" (órgão colegiado). A alternativa (B) está parcialmente correta, mas a (D) é mais completa ao explicar a distinção entre atuar no órgão e atuar no processo.",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 7,
+                question: "Dr. Alberto, Juiz de Direito, possui grande amizade íntima com Sr. Mário, que figura como vítima em um processo de estelionato. Dr. Alberto também é credor do réu, Sr. Vítor, por conta de um empréstimo pessoal. De acordo com o Art. 254 do CPP, Dr. Alberto deverá dar-se por suspeito em razão de:",
+                options: {
+                    A: "Ser amigo íntimo da vítima e por ser credor do réu.",
+                    B: "Ser apenas amigo íntimo da vítima, pois ser credor do réu configura impedimento.",
+                    C: "Ser apenas credor do réu, pois a amizade íntima com a vítima não é causa de suspeição.",
+                    D: "Nenhuma das situações, pois a vítima não é parte processual no sentido estrito.",
+                    E: "Ser apenas credor do réu, pois a amizade com a vítima só geraria suspeição se fosse com o réu.",
+                    F: "Ser amigo íntimo da vítima, mas não por ser credor, pois a dívida é de natureza civil."
+                },
+                correctAnswer: "A",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, I e V CPP",
+                    transcription: "Art. 254. O juiz dar-se-á por <span class=\"highlight-article\">SUSPEITO</span>... I- Se for <span class=\"highlight-article\">amigo íntimo</span>... de qualquer deles; [...] V- Se for <span class=\"highlight-article\">credor</span> ou devedor... de qualquer das partes;",
+                    justification: "Ambas as situações (amizade íntima com a vítima, Art. 254, I; ser credor do réu, Art. 254, V) são causas expressas de suspeição, conforme a Tabela Comparativa (p. 4 do PDF).",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 8,
+                question: "Dra. Cláudia, magistrada, verifica que seu filho, estudante de direito, está respondendo a um processo criminal por fato análogo (mesmo tipo penal, com controvérsia sobre o caráter criminoso) ao que ela está julgando. Conforme o Art. 254, inciso II, do CPP, Dra. Cláudia:",
+                options: {
+                    A: "Está impedida de julgar o feito.",
+                    B: "Deverá dar-se por suspeita.",
+                    C: "Poderá continuar no feito, pois o processo análogo não é dela, mas de seu descendente.",
+                    D: "Deverá consultar as partes sobre sua continuidade no processo.",
+                    E: "Só estaria suspeita se o processo análogo fosse contra seu cônjuge.",
+                    F: "Poderá continuar no feito, pois o inciso II do Art. 254 refere-se apenas a ascendentes, não a descendentes."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, II CPP",
+                    transcription: "Art. 254. O juiz dar-se-á por <span class=\"highlight-article\">SUSPEITO</span>... II - Se ele, seu cônjuge, ascendente ou <span class=\"highlight-article\">descendente</span>, estiver respondendo a processo por <span class=\"highlight-article\">fato análogo</span>, sobre cujo caráter criminoso haja <span class=\"highlight-article\">controvérsia</span>;",
+                    justification: "O Art. 254, II, prevê expressamente a suspeição (e não impedimento, A) se o descendente (filho) do juiz responde a processo por fato análogo com controvérsia.",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 9,
+                question: "O Juiz Dr. Fernando é sócio minoritário, sem poderes de administração, de uma grande empresa de telefonia. Em um processo criminal por furto de cabos, a referida empresa de telefonia figura como vítima e habilitou-se como assistente de acusação. Nos termos do Art. 254, inciso VI, do CPP, Dr. Fernando:",
+                options: {
+                    A: "Está impedido de julgar o feito, por interesse direto da empresa.",
+                    B: "Deverá dar-se por suspeito, pois é sócio de sociedade interessada no processo.",
+                    C: "Pode julgar o feito, pois é apenas sócio minoritário e não administrador.",
+                    D: "Pode julgar o feito, pois a empresa é apenas assistente de acusação, e não parte principal.",
+                    E: "Deverá dar-se por suspeito, mas apenas se for também acionista ou administrador.",
+                    F: "Está impedido, pois o inciso VI do Art. 254 é causa de impedimento, não suspeição."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, VI CPP",
+                    transcription: "Art. 254. O juiz dar-se-á por <span class=\"highlight-article\">SUSPEITO</span>... VI - Se for <span class=\"highlight-article\">sócio</span>, acionista ou administrador de sociedade <span class=\"highlight-article\">INTERESSADA</span> no processo.",
+                    justification: "O Art. 254, VI, prevê a suspeição (e não impedimento, A, F) se o juiz for \"sócio\" de sociedade interessada. A lei não faz distinção se é sócio minoritário (C) ou se não é administrador (E).",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 10,
+                question: "Dr. Gustavo, Juiz de Direito, divorciou-se de sua esposa, Sra. Ana, com quem não teve filhos. Em um processo criminal, o pai de Ana (ex-sogro do juiz) figura como réu. De acordo com o Art. 255 do CPP:",
+                options: {
+                    A: "Dr. Gustavo pode julgar o processo, pois o casamento foi dissolvido sem descendentes, cessando o vínculo de afinidade.",
+                    B: "Dr. Gustavo não pode julgar o processo, pois, mesmo dissolvido o casamento sem descendentes, não funcionará como juiz o sogro de quem for parte.",
+                    C: "Dr. Gustavo pode julgar o processo, pois o Art. 255 só veda a atuação em relação ao ex-cônjuge.",
+                    D: "Dr. Gustavo não pode julgar o processo, pois o vínculo de afinidade só cessa com a morte do ex-cônjuge.",
+                    E: "Dr. Gustavo deve declarar-se suspeito, mas não impedido.",
+                    F: "Dr. Gustavo pode julgar o processo, a menos que o réu (ex-sogro) o recuse por suspeição."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 255 CPP",
+                    transcription: "Art. 255. O IMPEDIMENTO ou SUSPEIÇÃO decorrente de parentesco por afinidade cessará pela dissolução do casamento... <span class=\"highlight-article\">SALVO</span> sobrevindo descendentes; mas, <span class=\"highlight-article\">AINDA QUE</span> dissolvido o casamento sem descendentes, não funcionará como juiz o <span class=\"highlight-article\">sogro</span>... de quem for parte no processo.",
+                    justification: "Conforme a exceção expressa do Art. 255 (detalhada na \"SITUAÇÃO 2\", p. 5 do PDF), mesmo com divórcio sem descendentes, o juiz não pode atuar no processo em que seu ex-sogro é parte.",
+                    page: "p. 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 11,
+                question: "Durante a instrução criminal, a advogada de defesa, Dra. Beatriz, sentindo-se contrariada por uma decisão interlocutória do Juiz Dr. João, passou a ofendê-lo gravemente em suas petições, acusando-o de parcialidade e inimizade, com o claro intuito de forçar uma declaração de suspeição por inimizade capital. A defesa, então, protocolou exceção de suspeição. Nos termos do Art. 256 do CPP, o Dr. João:",
+                options: {
+                    A: "Deve acolher a exceção, pois a inimizade ficou manifesta.",
+                    B: "Não poderá ter a suspeição declarada nem reconhecida, pois a parte, de propósito, deu motivo para criá-la.",
+                    C: "Deve remeter a exceção ao Tribunal, que decidirá sobre a suspeição.",
+                    D: "Deve declarar-se suspeito, mas representar contra a advogada na OAB.",
+                    E: "Deve declarar-se impedido, dada a gravidade das ofensas.",
+                    F: "Pode continuar no processo, mas fica impedido de aplicar qualquer sanção à advogada pelas ofensas."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 256 CPP",
+                    transcription: "Art. 256. A <span class=\"highlight-article\">SUSPEIÇÃO NÃO</span> poderá ser declarada nem reconhecida, quando a parte injuriar o juiz ou <span class=\"highlight-article\">de propósito</span> der motivo para criá-la.",
+                    justification: "O Art. 256 veda expressamente o reconhecimento da suspeição quando a parte (ou sua advogada) de propósito der motivo para criá-la (ex: injuriar o juiz para forçar a suspeição).",
+                    page: "p. 6 (PDF)"
+                }
+            },
+            {
+                questionNumber: 12,
+                question: "O Ministério Público deixou de oferecer denúncia no prazo legal em um crime de ação penal pública incondicionada. A vítima, Sra. Carla, contratou advogado e ingressou com a ação penal privada subsidiária da pública. Durante o processo, o Ministério Público, conforme o Art. 29 do CPP (citado no PDF), poderá:",
+                options: {
+                    A: "Apenas atuar como fiscal da lei (custos legis), sem poder intervir como parte.",
+                    B: "Aditar a queixa, intervir em todos os termos do processo, fornecer elementos de prova e interpor recurso.",
+                    C: "Retomar a ação como parte principal apenas se houver negligência da querelante (Sra. Carla).",
+                    D: "B e C estão corretas.",
+                    E: "Apenas repudiar a queixa, caso a considere inepta.",
+                    F: "Apenas interpor recurso da sentença final, caso discorde do resultado."
+                },
+                correctAnswer: "D",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 29 CPP",
+                    transcription: "Art. 29. Será admitida ação privada nos crimes de ação pública, se esta não for intentada no prazo legal, cabendo ao Ministério Público <span class=\"highlight-article\">aditar a queixa</span>, repudiá-la e oferecer denúncia substitutiva, <span class=\"highlight-article\">intervir em todos os termos do processo</span>, fornecer elementos de prova, <span class=\"highlight-article\">interpor recurso</span> e, a todo tempo, no caso de <span class=\"highlight-article\">negligência do querelante</span>, <span class=\"highlight-article\">retomar a ação como parte principal</span>.",
+                    justification: "Conforme o Art. 29 (citado na p. 6 do PDF), na ação privada subsidiária, o MP pode tanto intervir em todos os termos, aditar a queixa e recorrer (Alternativa B), quanto retomar a ação como parte principal se houver negligência da querelante (Alternativa C), estando ambas as previsões corretas.",
+                    page: "p. 6 (PDF)"
+                }
+            },
+            {
+                questionNumber: 13,
+                question: "Dr. Roberto, Promotor de Justiça, foi designado para atuar em um caso onde a ré, Sra. Lúcia, é sua irmã (parente consanguínea em segundo grau). Conforme o Art. 258 do CPP:",
+                options: {
+                    A: "Dr. Roberto pode atuar, pois as regras de impedimento se aplicam apenas aos juízes.",
+                    B: "Dr. Roberto não funcionará no processo, pois as regras de impedimento dos juízes se estendem aos membros do MP, inclusive quanto ao parentesco com as partes até o 3º grau.",
+                    C: "Dr. Roberto deve declarar-se suspeito, mas pode atuar if as partes não o recusarem.",
+                    D: "Dr. Roberto pode atuar, pois o Art. 258 veda apenas o parentesco com o juiz, não com as partes.",
+                    E: "Dr. Roberto não funcionará no processo, mas apenas se a ré Lúcia for sua parente em linha reta.",
+                    F: "Dr. Roberto pode atuar, desde que outro promotor assine a denúncia."
+                },
+                correctAnswer: "B",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 258 CPP",
+                    transcription: "Art. 258. Os órgãos do Ministério Público <span class=\"highlight-article\">NÃO FUNCIONARÃO</span> nos processos em que o juiz ou <span class=\"highlight-article\">qualquer das partes</span> for seu cônjuge, ou parente, consanguíneo ou afim, em linha reta ou colateral, <span class=\"highlight-article\">ATÉ o 3° GRAU</span>, inclusive, e a eles se estendem... as prescrições relativas à SUSPEIÇÃO e aos IMPEDIMENTOS dos juízes.",
+                    justification: "O Art. 258 veda a atuação do Promotor se ele for parente da parte (ré) até o 3º grau (irmã é 2º grau), pois estende as regras de impedimento dos juízes (como o Art. 252, IV) ao MP.",
+                    page: "p. 7 (PDF)"
+                }
+            },
+            {
+                questionNumber: 14,
+                question: "Sr. Pedro, escrevente técnico judiciário, trabalha na secretaria da Vara Criminal onde tramita um processo em que seu pai figura como réu. De acordo com o Código de Processo Penal:",
+                options: {
+                    A: "Pedro pode atuar normally no processo, pois as regras de impedimento e suspeição não se aplicam a serventuários.",
+                    B: "Pedro está impedido de atuar no processo, pois as regras de impedimento do Art. 252 se estendem aos serventuários.",
+                    C: "Pedro está suspeito para atuar no processo, pois as prescrições sobre suspeição dos juízes (Art. 254) se estendem aos serventuários e funcionários da justiça (Art. 274).",
+                    D: "Pedro só estaria impedido ou suspeito se ele próprio fosse o réu.",
+                    E: "Pedro deve comunicar o fato ao juiz, que decidirá se ele pode ou não continuar atuando.",
+                    F: "Pedro está impedido de atuar, mas apenas em relação a atos decisórios, podendo praticar atos de mero expediente."
+                },
+                correctAnswer: "C",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 CPP (c/c Art. 254)",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span> dos juízes estendem-se aos <span class=\"highlight-article\">SERVENTUÁRIOS</span> e funcionários da justiça, no que lhes for aplicável.",
+                    justification: "O Art. 274 (p. 10 do PDF) estende apenas as regras de suspeição (Art. 254) aos serventuários (refutando A e B). O parentesco com a parte (pai, 1º grau) se enquadra por analogia no Art. 254, III (parente até 3º grau), gerando a suspeição do funcionário.",
+                    page: "p. 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 15,
+                question: "Dr. Armando, Juiz de Direito, preside um processo criminal complexo. Durante a instrução, ele percebe que o defensor constituído pelo réu não está apresentando uma defesa técnica adequada, deixando o réu em situação de manifesta indefesa. Conforme o Art. 497, V, do CPP (aplicável por analogia ou como poder geral de direção do processo), Dr. Armando poderá:",
+                options: {
+                    A: "Ignorar a situação, pois a escolha do defensor é do réu.",
+                    B: "Intimar o réu para constituir novo defensor em 48 horas.",
+                    C: "Nomear defensor ao acusado, quando considerá-lo indefeso, podendo inclusive dissolver o Conselho de Sentença (no caso de Júri) ou anular atos e designar nova data para julgamento com novo defensor.",
+                    D: "Representar o defensor à OAB, mas prosseguir com o processo normalmente.",
+                    E: "Absolver o réu sumariamente, dada a deficiência da defesa.",
+                    F: "Determinar que o Ministério Público assuma a defesa do réu."
+                },
+                correctAnswer: "C",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 497, V CPP (e Art. 261)",
+                    transcription: "Art. 497. São atribuições do JUIZ PRESIDENTE do Tribunal do Júri... V - <span class=\"highlight-article\">Nomear defensor ao acusado</span>, quando considerá-lo <span class=\"highlight-article\">indefeso</span>, PODENDO, neste caso, dissolver o Conselho e designar novo dia para o julgamento...",
+                    justification: "Conforme o Art. 497, V (atribuições do Juiz Presidente do Júri, p. 73 do PDF, aplicável ao juiz singular como poder geral de direção), o juiz deve garantir a defesa efetiva (Art. 261, p. 8) e pode nomear novo defensor se considerar o réu indefeso, anulando atos se necessário.",
+                    page: "p. 73 (PDF)"
+                }
+            },
+            {
+                questionNumber: 16,
+                question: "Mévio foi preso em flagrante por crime afiançável, mas não tinha condições financeiras de pagar a fiança ou constituir advogado. O Juiz, ao receber o auto de prisão:",
+                options: {
+                    A: "Deverá relaxar a prisão, pois a impossibilidade de pagar fiança não pode manter alguém preso.",
+                    B: "Nomear-lhe-á defensor dativo, mas manterá a prisão até que Mévio constitua advogado próprio.",
+                    C: "Se Mévio não tiver defensor, ser-lhe-á nomeado defensor pelo juiz, ressalvado o seu direito de, a todo tempo, nomear outro de sua confiança.",
+                    D: "Deverá aguardar 10 dias para que Mévio constitua advogado, antes de nomear um dativo.",
+                    E: "Poderá dispensar a nomeação de defensor, se Mévio optar pela autodefesa, mesmo sem habilitação.",
+                    F: "Nomear-lhe-á curador especial, por ser considerado hipossuficiente."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263 CPP",
+                    transcription: "Art. 263. Se o acusado <span class=\"highlight-article\">não o tiver</span>, ser-lhe-á <span class=\"highlight-article\">nomeado defensor</span> pelo juiz, <span class=\"highlight-article\">RESSALVADO</span> o seu direito de, a <span class=\"highlight-article\">TODO TEMPO</span>, nomear outro de sua confiança, ou a si mesmo defender-se, caso tenha habilitação.",
+                    justification: "O Art. 263 (e o Art. 261, p. 8 do PDF) garante que nenhum acusado ficará sem defensor; se Mévio não o tiver, o juiz nomeará um (dativo), ressalvado o direito dele, a todo tempo, constituir outro (C).",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 17,
+                question: "O advogado Dr. Silva foi nomeado defensor dativo para atuar em favor do réu Carlos. Dr. Silva, alegando excesso de trabalho, peticionou ao juiz solicitando sua dispensa da nomeação, sem apresentar outro motivo relevante. O juiz indeferiu o pedido. Caso Dr. Silva se recuse a prestar o patrocínio, estará sujeito, conforme o Art. 264 do CPP, a:",
+                options: {
+                    A: "Prisão por desobediência.",
+                    B: "Multa de cem a quinhentos mil-réis.",
+                    C: "Suspensão pela OAB por 90 dias.",
+                    D: "Processo criminal por patrocínio infiel.",
+                    E: "Multa de 1 a 10 salários mínimos.",
+                    F: "Exclusão da lista de defensores dativos da comarca."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 264 CPP",
+                    transcription: "Art. 264. <span class=\"highlight-article\">SALVO MOTIVO RELEVANTE</span>, os advogados e solicitadores serão <span class=\"highlight-article\">OBRIGADOS</span>, sob pena de <span class=\"highlight-article\">MULTA</span> de cem a quinhentos mil-réis, a prestar seu patrocínio aos acusados, quando nomeados pelo Juiz.",
+                    justification: "O Art. 264 impõe a obrigação (múnus público) de prestar patrocínio ao defensor dativo, prevendo \"MULTA de cem a quinhentos mil-réis\" para a recusa sem \"MOTIVO RELEVANTE\".",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 18,
+                question: "Dr. Joaquim, advogado constituído pelo réu Pedro, comunicou previamente ao juiz, com justo motivo (congresso jurídico), que não poderia comparecer à audiência de instrução designada. O Juiz, Dr. Flávio, decidiu adiar a audiência. Essa decisão está amparada pelo Art. 265, § 1º do CPP, que dispõe:",
+                options: {
+                    A: "A audiência não poderá ser adiada em nenhuma hipótese pela ausência do defensor.",
+                    B: "A audiência poderá ser adiada se, por motivo justificado, o defensor não puder comparecer.",
+                    C: "O adiamento só é possível se o motivo justificado for comprovado até 5 dias antes da audiência.",
+                    D: "O adiamento só é possível uma única vez durante todo o processo.",
+                    E: "A audiência só poderá ser adiada com a concordância do Ministério Público.",
+                    F: "O juiz nomeará defensor substituto, mesmo com a justificativa prévia, para não atrasar o processo."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265, § 1º CPP",
+                    transcription: "Art. 265. [...] § 1º A audiência <span class=\"highlight-article\">PODERÁ</span> ser adiada se, por <span class=\"highlight-article\">MOTIVO JUSTIFICADO</span>, o defensor não puder comparecer.",
+                    justification: "A decisão do juiz está amparada na literalidade do Art. 265, § 1º, que permite o adiamento da audiência se o defensor não puder comparecer por \"MOTIVO JUSTIFICADO\".",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 19,
+                question: "O advogado Dr. Carlos abandonou o processo criminal de seu cliente, Tício, sem comunicar previamente o juiz e sem justo motivo. Conforme o Art. 265, caput e § 3º, do CPP, as consequências para Dr. Carlos e Tício serão, respectivamente:",
+                options: {
+                    A: "Responder por infração disciplinar perante a OAB; Tício será intimado para constituir novo defensor, e se não localizado, ser-lhe-á nomeado defensor público ou dativo.",
+                    B: "Multa processual aplicada pelo juiz; Tício terá o processo suspenso até constituir novo defensor.",
+                    C: "Prisão por abandono de causa; Tício será considerado revel e o processo seguirá sem defensor.",
+                    D: "Responder por infração disciplinar perante a OAB; Tício terá obrigatoriamente um defensor público nomeado, independentemente de sua localização.",
+                    E: "Multa processual e comunicação à OAB; Tício poderá optar por seguir com autodefesa, se tiver habilitação.",
+                    F: "Apenas comunicação à OAB; Tício será intimado por edital para constituir novo defensor."
+                },
+                correctAnswer: "A",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265, caput e § 3º CPP",
+                    transcription: "Art. 265. O defensor <span class=\"highlight-article\">NÃO PODERÁ abandonar</span> o processo sem justo motivo, <span class=\"highlight-article\">PREVIAMENTE</span> comunicado ao juiz, sob pena de responder por <span class=\"highlight-article\">infração disciplinar</span>... § 3º Em caso de abandono... o acusado será <span class=\"highlight-article\">INTIMADO</span> para constituir novo defensor... e, na hipótese de <span class=\"highlight-article\">não ser localizado</span>, deverá ser <span class=\"highlight-article\">nomeado defensor público ou advogado dativo</span>...",
+                    justification: "O Art. 265, caput, prevê a \"infração disciplinar\" (OAB) para o advogado; e o § 3º (e a nota \"ATENÇÃO!\" na p. 10 do PDF) determina a intimação do acusado para constituir novo defensor ou, se \"não ser localizado\", a nomeação de dativo/público.",
+                    page: "p. 9-10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 20,
+                question: "Durante o interrogatório judicial, o réu Mário indicou o nome do Dr. Antônio como seu advogado para atuar no processo. Nesse caso, conforme o Art. 266 do CPP:",
+                options: {
+                    A: "A constituição do Dr. Antônio dependerá de instrumento de mandato (procuração) a ser juntado em 5 dias.",
+                    B: "A constituição do Dr. Antônio independerá de instrumento de mandato.",
+                    C: "A indicação em interrogatório só é válida se Dr. Antônio estiver presente no ato.",
+                    D: "A constituição só será válida se o juiz homologar a indicação por despacho.",
+                    E: "A indicação em interrogatório dispensa o mandato, mas o advogado deverá ratificar a aceitação por petição.",
+                    F: "A constituição do Dr. Antônio dependerá de mandato, salvo se o réu for pobre."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 266 CPP",
+                    transcription: "Art. 266. A constituição de defensor <span class=\"highlight-article\">INDEPENDERÁ</span> de instrumento de mandato, <span class=\"highlight-article\">SE</span> o acusado o indicar por ocasião do <span class=\"highlight-article\">interrogatório</span>.",
+                    justification: "O Art. 266 (explicado na p. 9 do PDF) é expresso ao dispensar o \"instrumento de mandato\" (procuração) quando a indicação do advogado é feita pelo réu no interrogatório.",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 21,
+                question: "Dr. Fernando é Juiz de Direito da 3ª Vara Criminal. Seu filho, Dr. Gabriel, é advogado e pretende atuar como defensor de um réu cujo processo tramita perante a 3ª Vara Criminal. De acordo com o Art. 267 do CPP:",
+                options: {
+                    A: "Dr. Gabriel pode atuar, pois o impedimento do Art. 252 aplica-se ao juiz, não ao defensor.",
+                    B: "Dr. Gabriel não funcionará como defensor neste processo, pois é parente do juiz.",
+                    C: "Dr. Gabriel pode atuar, desde que Dr. Fernando se declare suspeito.",
+                    D: "Dr. Gabriel não funcionará como defensor, a menos que o réu seja também seu parente.",
+                    E: "Dr. Gabriel pode atuar, pois o Art. 267 veda apenas o parentesco até o 2º grau.",
+                    F: "Dr. Gabriel pode atuar, mas Dr. Fernando ficará impedido de julgar o feito (Art. 252, I)."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 267 CPP (c/c Art. 252)",
+                    transcription: "Art. 267. Nos termos do art. 252, <span class=\"highlight-article\">NÃO funcionarão como defensores</span> os <span class=\"highlight-article\">PARENTES</span> do juiz.",
+                    justification: "O Art. 267 veda que o parente do juiz (Filho, 1º grau) atue como defensor naquele processo (B). Esta regra é o 'espelho' do Art. 252, I (que impede o juiz se o parente atuou). A opção (F) também estaria correta (o juiz ficaria impedido), mas a (B) responde diretamente à pergunta sobre a atuação do *defensor* (Dr. Gabriel) com base no Art. 267.",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 22,
+                question: "Sr. Valter, Oficial de Justiça, recebeu um mandado para citar o réu Joaquim. Ao cumprir a diligência, Valter percebeu que Joaquim é seu cunhado. Sabendo que as prescrições sobre suspeição dos juízes se estendem aos funcionários da justiça (Art. 274) e que o parentesco por afinidade até o 3º grau é causa de suspeição (Art. 254, III, em relação a demandas), Valter deve:",
+                options: {
+                    A: "Cumprir o mandado normalmente, pois o Art. 274 não menciona impedimento por parentesco.",
+                    B: "Declarar-se suspeito ao juiz, solicitando a redistribuição do mandado a outro oficial.",
+                    C: "Cumprir o mandado, mas fazer constar a relação de parentesco na certidão.",
+                    D: "Solicitar autorização do réu (cunhado) para cumprir o mandado.",
+                    E: "Cumprir o mandado, pois a suspeição do Art. 254, III aplica-se apenas se o funcionário tiver demanda contra a parte.",
+                    F: "Devolver o mandado sem cumprimento, alegando motivo de foro íntimo."
+                },
+                correctAnswer: "B",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 CPP (c/c Art. 254)",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span> dos juízes estendem-se aos SERVENTUÁRIOS e <span class=\"highlight-article\">funcionários da justiça</span>...",
+                    justification: "O Art. 274 (p. 10 do PDF) estende as regras de suspeição (Art. 254) aos funcionários da justiça (Oficial). O parentesco por afinidade (cunhado, 2º grau) enquadra-se na suspeição por analogia ao Art. 254, III (limite de 3º grau), devendo o oficial declarar-se suspeito (B).",
+                    page: "p. 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 23,
+                question: "A distinção fundamental entre impedimento (Art. 252) e suspeição (Art. 254) do juiz reside no fato de que:",
+                options: {
+                    A: "O impedimento decorre de vínculos subjetivos do juiz com as partes (amizade, inimizade), enquanto a suspeição decorre de vínculos objetivos com o processo (parentesco, atuação anterior).",
+                    B: "O impedimento gera nulidade absoluta do ato, enquanto a suspeição gera nulidade relativa, dependendo de arguição oportuna.",
+                    C: "As causas de impedimento são taxativas e objetivas, relacionadas a vínculos do juiz com o processo ou partes que comprometem presumidamente a imparcialidade; as causas de suspeição são mais subjetivas e admitem recusa pelas partes.",
+                    D: "O impedimento só pode ser declarado de ofício pelo juiz, enquanto a suspeição só pode ser arguida pelas partes.",
+                    E: "As causas de impedimento não cessam com o divórcio (Art. 255), enquanto as de suspeição cessam.",
+                    F: "O impedimento se aplica apenas a juízos singulares, enquanto a suspeição se aplica a juízos coletivos (Art. 253)."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252 vs Art. 254 CPP",
+                    transcription: "(Tabela Comparativa, p. 4 PDF): IMPEDIMENTO = CARÁTER OBJETIVO; SUSPEIÇÃO = CARÁTER SUBJETIVO.",
+                    justification: "Conforme a Tabela Comparativa (p. 4 do PDF), o impedimento (Art. 252) tem \"CARÁTER OBJETIVO\" (vínculos com o processo, atuação anterior, parentesco) e a suspeição (Art. 254) tem \"CARÁTER SUBJETIVO\" (amizade, inimizade, interesse). A alternativa (C) reflete melhor essa distinção, enquanto a (A) inverte os conceitos. A (B) também está correta (impedimento=nulidade absoluta; suspeição=nulidade relativa), mas a (C) define a *origem* da distinção.",
+                    page: "p. 4 (PDF)"
+                }
+            },
+            {
+                questionNumber: 24,
+                question: "Considere as seguintes afirmações sobre as regras de impedimento e suspeição no CPP: \nI. As causas de impedimento e suspeição dos juízes estendem-se aos membros do Ministério Público. \nII. As causas de suspeição dos juízes estendem-se aos serventuários e funcionários da justiça. \nIII. As causas de impedimento, suspeição e incompatibilidades dos juízes togados aplicam-se aos jurados.",
+                options: {
+                    A: "Apenas I.",
+                    B: "Apenas II.",
+                    C: "Apenas I e II.",
+                    D: "Apenas II e III.",
+                    E: "Apenas I e III.",
+                    F: "I, II e III."
+                },
+                correctAnswer: "F",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 258, 274, 448 § 2º CPP",
+                    transcription: "Art. 258 [MP]; Art. 274 [Serventuários]; Art. 448, § 2º [Jurados]",
+                    justification: "O Art. 258 (p. 7 PDF) estende impedimento e suspeição ao MP (I é correta). O Art. 274 (p. 10 PDF) estende a suspeição aos serventuários (II é correta). O Art. 448, § 2º (citado na p. 3 do PDF) estende impedimento e suspeição aos jurados (III é correta).",
+                    page: "p. 3, 7, 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 25,
+                question: "Dra. Sílvia, Juíza de Direito, verificou que, em um processo distribuído a ela, o advogado do réu é seu ex-marido, de quem se divorciou há 5 anos e com quem teve dois filhos, hoje maiores de idade. Conforme o Art. 255 do CPP:",
+                options: {
+                    A: "Dra. Sílvia pode atuar, pois o divórcio cessou o vínculo de afinidade.",
+                    B: "Dra. Sílvia não pode atuar, pois sobrevieram descendentes do casamento dissolvido, mantendo-se o impedimento.",
+                    C: "Dra. Sílvia pode atuar, pois os descendentes já são maiores de idade.",
+                    D: "Dra. Sílvia deve declarar-se suspeita (Art. 254), mas não impedida.",
+                    E: "Dra. Sílvia pode atuar, pois o Art. 255 só mantém o vínculo para sogro, padrasto, cunhado, genro ou enteado.",
+                    F: "Dra. Sílvia não pode atuar, pois o ex-cônjuge é considerado parte interessada no feito."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 255 CPP",
+                    transcription: "Art. 255. O IMPEDIMENTO ou SUSPEIÇÃO decorrente de parentesco por afinidade cessará pela dissolução do casamento que lhe tiver dado causa, <span class=\"highlight-article\">SALVO sobrevindo descendentes</span>...",
+                    justification: "Conforme o Art. 255 (detalhado na \"SITUAÇÃO 3\", p. 5 do PDF), o impedimento/suspeição decorrente da afinidade (relação com ex-cônjuge, Art. 252, I) não cessa com o divórcio \"SALVO sobrevindo descendentes\" (os filhos).",
+                    page: "p. 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 26,
+                question: "O Art. 251 do CPP confere ao juiz o poder de requisitar a força pública para manter a ordem no processo. Essa atribuição é classificada doutrinariamente como:",
+                options: {
+                    A: "Atividade jurisdicional típica.",
+                    B: "Atividade legislativa delegada.",
+                    C: "Atividade administrativa ou de polícia processual.",
+                    D: "Atividade correcional disciplinar.",
+                    E: "Atividade de investigação complementar.",
+                    F: "Atividade exclusiva de juízos criminais."
+                },
+                correctAnswer: "C",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 251 CPP",
+                    transcription: "(Explicação de Renan Gonçalves sobre o Art. 251, p. 2 PDF): \"Trata-se de <span class=\"highlight-article\">atividade administrativa</span>, em que o juiz pratica <span class=\"highlight-article\">atos de polícia</span> com o objetivo de assegurar a ordem no decorrer do processo...\"",
+                    justification: "A explicação doutrinária (Renan Gonçalves) citada no material (p. 2 do PDF) classifica expressamente o poder do Art. 251 como \"atividade administrativa\" e \"atos de polícia\" processual.",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 27,
+                question: "Qual das seguintes situações NÃO configura causa de impedimento do juiz, conforme o Art. 252 do CPP?",
+                options: {
+                    A: "O juiz ter funcionado como testemunha no inquérito policial que deu origem ao processo.",
+                    B: "O cônjuge do juiz ter atuado como escrivão (auxiliar da justiça) no processo.",
+                    C: "O juiz ser primo (4º grau) do réu.",
+                    D: "O juiz ter atuado como defensor dativo do réu em processo anterior, por fatos distintos.",
+                    E: "O irmão do juiz ser o Promotor de Justiça que ofereceu a denúncia.",
+                    F: "O juiz ter proferido decisão interlocutória sobre a prisão preventiva em primeira instância e agora atuar como Desembargador no julgamento do habeas corpus."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, IV CPP",
+                    transcription: "Art. 252. [...] IV -...parente... <span class=\"highlight-article\">ATÉ o 3º GRAU</span>... for parte... (E \"ATENÇÃO!\", p. 3 PDF): O Juiz não estará impedido de julgar o processo do seu primo, pois se trata de parente consanguíneo de 4º grau.",
+                    justification: "Conforme o Art. 252, IV, e a nota \"ATENÇÃO!\" (p. 3 do PDF), o impedimento por parentesco com a parte (réu) limita-se ao 3º grau, excluindo o primo (4º grau). As demais (A - Art. 252, II; B - Art. 252, I; E - Art. 252, I; F - Art. 252, III) são causas de impedimento. A opção (D) não é impedimento, pois o Art. 252, II exige atuação *no mesmo processo*.",
+                    page: "p. 2-3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 28,
+                question: "Qual das seguintes situações NÃO configura causa de suspeição do juiz, conforme o Art. 254 do CPP?",
+                options: {
+                    A: "O juiz ser amigo íntimo da vítima.",
+                    B: "O juiz ter aconselhado o réu sobre como proceder em seu interrogatório.",
+                    C: "O ascendente do juiz estar respondendo a processo por fato análogo, sobre cujo caráter criminoso haja controvérsia.",
+                    D: "O juiz ser tutor do filho menor do réu.",
+                    E: "O juiz ter funcionado como juiz de instrução no mesmo processo em sistema processual anterior.",
+                    F: "O cônjuge do juiz ser sócio de uma empresa que é parte interessada no processo."
+                },
+                correctAnswer: "E",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, III CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span> exercer jurisdição no processo em que: [...] III- Tiver <span class=\"highlight-article\">funcionado como juiz de outra instância</span>...",
+                    justification: "Ter funcionado como juiz em outra instância (E) é causa de impedimento (Art. 252, III), e não de suspeição. As demais opções são causas de suspeição (Art. 254).",
+                    page: "p. 2-3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 29,
+                question: "A aplicação das regras de suspeição aos serventuários da justiça (Art. 274) visa garantir:",
+                options: {
+                    A: "A celeridade processual.",
+                    B: "A imparcialidade na prática dos atos processuais e na condução administrativa do feito.",
+                    C: "A hierarquia funcional dentro do cartório.",
+                    D: "A correta distribuição dos processos.",
+                    E: "O sigilo das informações processuais.",
+                    F: "A eficiência na expedição de mandados."
+                },
+                correctAnswer: "B",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 CPP",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span> dos juízes estendem-se aos <span class=\"highlight-article\">SERVENTUÁRIOS</span>...",
+                    justification: "O Art. 274 (p. 10 do PDF) estende as regras de suspeição (que visam garantir a imparcialidade do juiz) aos funcionários que praticam os atos administrativos e de andamento do feito, visando a imparcialidade (B) na condução administrativa e processual.",
+                    page: "p. 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 30,
+                question: "Se o réu for menor de idade (considerando a maioridade penal aos 18 anos, mas a possibilidade de imputabilidade penal em idades inferiores em casos específicos ou a aplicação de medidas a adolescentes infratores), o Art. 262 do CPP determina que:",
+                options: {
+                    A: "O processo ficará suspenso até atingir a maioridade.",
+                    B: "Ser-lhe-á nomeado defensor dativo obrigatoriamente.",
+                    C: "Ser-lhe-á nomeado curador.",
+                    D: "Seus pais ou responsáveis legais atuarão como seus defensores.",
+                    E: "O Ministério Público atuará cumulativamente como órgão de acusação e curador.",
+                    F: "O processo tramitará perante a Vara da Infância e Juventude."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 262 CPP",
+                    transcription: "Art. 262. Ao <span class=\"highlight-article\">ACUSADO MENOR</span> dar-se-á <span class=\"highlight-article\">CURADOR</span>.",
+                    justification: "O Art. 262 (p. 8 do PDF) determina especificamente a nomeação de \"CURADOR\" para o acusado menor (C). Note que ele também terá defensor (B, conforme Art. 261), mas o Art. 262 trata da figura do curador.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 31,
+                question: "O réu Carlos, que não é pobre na forma da lei, não constituiu advogado. O juiz nomeou-lhe um defensor dativo, Dr. Fábio. Ao final do processo, Dr. Fábio apresentou seus honorários para arbitramento judicial. Conforme o Art. 263, parágrafo único, do CPP:",
+                options: {
+                    A: "Os honorários serão pagos pelo Estado, por meio da Defensoria Pública.",
+                    B: "O réu Carlos será obrigado a pagar os honorários do defensor dativo, arbitrados pelo juiz.",
+                    C: "Os honorários não são devidos, pois a nomeação dativa é um múnus público.",
+                    D: "O réu Carlos pagará os honorários apenas se for condenado.",
+                    E: "Os honorários serão divididos entre o réu Carlos e o Estado.",
+                    F: "O pagamento dos honorários é facultativo para o réu Carlos."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263, Parágrafo único CPP",
+                    transcription: "Art. 263. [...] Parágrafo único. O acusado, que <span class=\"highlight-article\">NÃO FOR POBRE</span>, será <span class=\"highlight-article\">obrigado a pagar</span> os honorários do defensor dativo, arbitrados pelo juiz.",
+                    justification: "O Art. 263, parágrafo único (p. 8 do PDF), é expresso em determinar que o acusado \"que NÃO FOR POBRE\" (como Carlos) será \"obrigado a pagar os honorários do defensor dativo\".",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 32,
+                question: "O acusado tem o direito de, a todo tempo, nomear um advogado de sua confiança. Caso ele já tenha um defensor dativo nomeado pelo juiz, a constituição de um novo advogado:",
+                options: {
+                    A: "É vedada, devendo prosseguir com o defensor dativo até o final.",
+                    B: "É permitida, e a nomeação do dativo torna-se automaticamente sem efeito.",
+                    C: "É permitida, mas o defensor constituído atuará em conjunto com o dativo.",
+                    D: "Depende de autorização judicial, mediante justificativa.",
+                    E: "Só é permitida se o defensor dativo renunciar ou for destituído.",
+                    F: "É permitida, mas o réu terá que pagar os honorários de ambos os defensores."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263 CPP",
+                    transcription: "Art. 263. Se o acusado não o tiver... ser-lhe-á nomeado defensor... <span class=\"highlight-article\">RESSALVADO</span> o seu direito de, a <span class=\"highlight-article\">TODO TEMPO</span>, nomear outro de sua confiança...",
+                    justification: "O Art. 263 (p. 8 do PDF) garante ao réu o direito de, \"a TODO TEMPO\", nomear um defensor de sua confiança (conforme alternativa \"C\" do exemplo Vunesp na p. 9 do PDF), o que torna sem efeito a nomeação dativa anterior.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 33,
+                question: "A regra de que o defensor não poderá abandonar o processo sem justo motivo, previamente comunicado ao juiz (Art. 265), visa garantir principalmente:",
+                options: {
+                    A: "O princípio da celeridade processual.",
+                    B: "O princípio da ampla defesa e do contraditório.",
+                    C: "Os honorários advocatícios.",
+                    D: "A disciplina e hierarquia forense.",
+                    E: "O princípio do juiz natural.",
+                    F: "A publicidade dos atos processuais."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265 (c/c Art. 261) CPP",
+                    transcription: "Art. 261. <span class=\"highlight-article\">NENHUM</span> acusado... será processado ou julgado <span class=\"highlight-article\">SEM</span> defensor.",
+                    justification: "A vedação ao abandono (Art. 265, p. 9 do PDF) é uma consequência direta da garantia da defesa técnica (Art. 261, p. 8 do PDF), que materializa o princípio da ampla defesa e do contraditório (B), assegurando que o réu não fique indefeso.",
+                    page: "p. 8-9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 34,
+                question: "Considere um processo criminal em que o Juiz, Dr. Silva, é irmão do Promotor de Justiça, Dr. Costa. Dr. Costa não pode funcionar no processo devido ao Art. 258. Se Dr. Silva também tiver um sobrinho, Dr. Alves, que é advogado, este último:",
+                options: {
+                    A: "Não poderá funcionar como defensor no mesmo processo, devido ao Art. 267.",
+                    B: "Poderá funcionar como defensor, pois o Art. 267 veda apenas parentes até o 2º grau.",
+                    C: "Poderá funcionar como defensor, pois o Art. 267 veda apenas parentes em linha reta.",
+                    D: "Não poderá funcionar, a menos que o juiz Dr. Silva se declare suspeito.",
+                    E: "Poderá funcionar, pois o impedimento do Art. 267 se refere ao Art. 252, que trata de quem já funcionou, não de quem vai funcionar.",
+                    F: "Poderá funcionar, mas o juiz Dr. Silva deverá se declarar impedido (Art. 252, I)."
+                },
+                correctAnswer: "A",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 267 (c/c Art. 252, I) CPP",
+                    transcription: "Art. 267. Nos termos do art. 252, <span class=\"highlight-article\">NÃO funcionarão como defensores</span> os <span class=\"highlight-article\">PARENTES</span> do juiz. (Art. 252, I: ...parente... <span class=\"highlight-article\">ATÉ o 3° GRAU</span>...)",
+                    justification: "O Art. 267 (p. 9 PDF) veda que \"parentes\" do juiz (Dr. Silva) atuem como defensores. A remissão ao Art. 252 (p. 2 PDF) estabelece o limite de 3º grau. Sobrinho (Dr. Alves) é parente colateral de 3º grau do juiz (tio), estando vedado de atuar (A).",
+                    page: "p. 2 e 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 35,
+                question: "A Sra. Joana, Diretora de Secretaria da Vara Criminal, é inimiga capital da advogada Dra. Marta, que atua frequentemente naquela vara. Em um processo específico defendido por Dra. Marta, a Sra. Joana, por força do Art. 274 c/c Art. 254, I, do CPP:",
+                options: {
+                    A: "Deve declarar-se suspeita para atuar nos atos administrativos daquele processo.",
+                    B: "Pode atuar normalmente, pois a inimizade é com a advogada, não com a parte.",
+                    C: "Pode atuar normally, pois o Art. 274 só se aplica a casos de amizade íntima, não inimizade.",
+                    D: "Pode atuar normally, pois a suspeição de funcionários é limitada a parentesco.",
+                    E: "Deve ser afastada do processo por decisão do Corregedor Geral de Justiça.",
+                    F: "Pode atuar, mas Dra. Marta pode requerer sua substituição por motivo de foro íntimo."
+                },
+                correctAnswer: "A",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 (c/c Art. 254, I) CPP",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span>... estendem-se aos <span class=\"highlight-article\">SERVENTUÁRIOS</span>... (Art. 254, I: ...<span class=\"highlight-article\">inimigo capital</span> de qualquer deles;)",
+                    justification: "O Art. 274 (p. 10 PDF) estende as regras de suspeição (Art. 254) aos serventuários. O Art. 254, I (p. 3 PDF), prevê suspeição por inimizade capital \"de qualquer deles\" (o que inclui a advogada, refutando B), gerando a suspeição da serventuária (A).",
+                    page: "p. 3 e 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 36,
+                question: "O réu, durante seu interrogatório, declara ao juiz: \"Doutor, quero que o Dr. Fulano seja meu advogado a partir de agora\". O Dr. Fulano não está presente na audiência. Conforme o Art. 266 do CPP:",
+                options: {
+                    A: "A indicação é inválida, pois o advogado não estava presente para aceitar.",
+                    B: "A indicação é válida e dispensa procuração, mas o Dr. Fulano deverá ser intimado para ratificar.",
+                    C: "A indicação é válida e dispensa procuração (instrumento de mandato) para a constituição.",
+                    D: "A indicação só seria válida se feita por escrito.",
+                    E: "A indicação é válida, mas suspende o processo até a juntada da procuração.",
+                    F: "A indicação é inválida, o réu deve constituir o advogado por meio de procuração nos autos."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 266 CPP",
+                    transcription: "Art. 266. A constituição de defensor <span class=\"highlight-article\">INDEPENDERÁ</span> de instrumento de mandato, <span class=\"highlight-article\">SE</span> o acusado o indicar por ocasião do <span class=\"highlight-article\">interrogatório</span>.",
+                    justification: "O Art. 266 (explicado na p. 9 do PDF) é expresso em dispensar o instrumento de mandato (procuração) se a indicação for feita no interrogatório (C). A lei não exige que o advogado esteja presente (A) ou que ratifique (B).",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 37,
+                question: "O advogado Dr. Pereira foi nomeado defensor dativo do réu Mário. No curso do processo, Dr. Pereira substabeleceu, sem reservas, seus poderes para outro colega, Dr. Andrade, e não praticou mais nenhum ato no feito, sem comunicar previamente o juiz. Essa conduta pode configurar:",
+                options: {
+                    A: "Exercício regular da advocacia, pois o substabelecimento é permitido.",
+                    B: "Abandono do processo (Art. 265), sujeitando Dr. Pereira à infração disciplinar perante a OAB.",
+                    C: "Renúncia tácita ao mandato, que só produz efeitos após 10 dias da notificação do cliente.",
+                    D: "Crime de patrocínio infiel.",
+                    E: "Falta funcional, a ser apurada pelo juiz, com aplicação de multa (Art. 264).",
+                    F: "Nulidade processual absoluta, por ausência de defesa."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265 CPP",
+                    transcription: "Art. 265. O defensor <span class=\"highlight-article\">NÃO PODERÁ abandonar</span> o processo sem justo motivo, <span class=\"highlight-article\">PREVIAMENTE</span> comunicado ao juiz, sob pena de responder por <span class=\"highlight-article\">infração disciplinar</span>...",
+                    justification: "O substabelecimento sem reservas, sem comunicação prévia ao juiz (Art. 265), caracteriza o abandono do processo (B) pelo defensor (seja dativo ou constituído), sujeitando-o à sanção de infração disciplinar (OAB). A multa do Art. 264 (E) é para a recusa da nomeação.",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 38,
+                question: "Juízes que são primos (parentes em 4º grau) podem servir no mesmo Tribunal e, inclusive, na mesma Câmara ou Turma? E no mesmo processo?",
+                options: {
+                    A: "Sim, podem atuar no mesmo Tribunal/Câmara, mas não no mesmo processo (Art. 253).",
+                    B: "Não, estão impedidos de atuar no mesmo Tribunal (Art. 253).",
+                    C: "Sim, podem atuar no mesmo Tribunal/Câmara e também no mesmo processo, pois o impedimento do Art. 253 vai só até o 3º grau.",
+                    D: "Não podem atuar no mesmo Tribunal/Câmara, por suspeição recíproca (Art. 254).",
+                    E: "Podem atuar no mesmo Tribunal/Câmara, mas devem declarar-se suspeitos se sorteados para o mesmo processo.",
+                    F: "Apenas um deles pode atuar no Tribunal, devendo o outro ser removido."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 253 CPP",
+                    transcription: "Art. 253. Nos JUÍZOS COLETIVOS... não poderão servir no MESMO PROCESSO os juízes que forem entre si parentes... <span class=\"highlight-article\">ATÉ o 3º GRAU</span>, inclusive. (E \"ATENÇÃO!\", p. 3 PDF): O Juiz não estará impedido de julgar o processo do seu primo, pois se trata de parente consanguíneo de 4º grau.",
+                    justification: "Conforme o Art. 253, o impedimento de parentes em juízos coletivos (tribunais) limita-se ao 3º grau. Como primos são 4º grau (conforme nota \"ATENÇÃO!\" na p. 3 do PDF), eles não estão impedidos de atuar no mesmo tribunal (B) nem no mesmo processo (A).",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 39,
+                question: "A possibilidade de o juiz requisitar força pública (Art. 251) para manter a ordem em audiência é uma exceção ao princípio:",
+                options: {
+                    A: "Do contraditório.",
+                    B: "Da inércia da jurisdição.",
+                    C: "Da publicidade.",
+                    D: "Da separação de poderes (função de polícia do Executivo).",
+                    E: "Da ampla defesa.",
+                    F: "Do juiz natural."
+                },
+                correctAnswer: "D",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 251 CPP",
+                    transcription: "(Explicação, p. 2 PDF): \"Trata-se de <span class=\"highlight-article\">atividade administrativa</span>, em que o juiz pratica <span class=\"highlight-article\">atos de polícia</span>... podendo requisitar o concurso da polícia...\"",
+                    justification: "O Art. 251 confere ao juiz (Judiciário) o poder de requisitar a força pública (Executivo) para exercer \"atos de polícia\" (atividade administrativa, p. 2 PDF), o que representa uma exceção pontual à estrita separação de poderes (D), visando a ordem processual.",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 40,
+                question: "Dr. Carlos, Juiz de Direito, proferiu sentença condenatória em um processo. A defesa apelou. O recurso foi distribuído a uma Câmara Criminal onde atua o Desembargador Dr. Mário, que, anos antes, quando juiz de primeira instância, havia indeferido um pedido de liberdade provisória naquele mesmo processo, pronunciando-se sobre o mérito da prova. Conforme o Art. 252, III, do CPP, Dr. Mário está:",
+                options: {
+                    A: "Suspeito para julgar a apelação.",
+                    B: "Impedido para julgar a apelação.",
+                    C: "Apto para julgar, pois atuou em instância diferente.",
+                    D: "Apto para julgar, pois a decisão anterior foi apenas interlocutória.",
+                    E: "Suspeito, mas pode participar se os demais desembargadores concordarem.",
+                    F: "Impedido, a menos que sua decisão anterior tenha sido reformada."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, III CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span> exercer jurisdição no processo em que: [...] III- Tiver <span class=\"highlight-article\">funcionado como juiz de outra instância</span>, pronunciando-se, de fato ou de direito, sobre a questão;",
+                    justification: "O Art. 252, III, impede (e não suspeita - A) o juiz (Desembargador) de atuar em instância superior se já funcionou em outra instância (primeira) pronunciando-se \"de fato ou de direito\" sobre a questão (como ao indeferir a liberdade provisória analisando o mérito da prova).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 41,
+                question: "A Súmula Vinculante nº 11 do STF, que restringe o uso de algemas, relaciona-se diretamente com qual artigo do CPP referente aos poderes do juiz em audiência?",
+                options: {
+                    A: "Art. 251 (manter a ordem, requisitar força pública).",
+                    B: "Art. 252 (impedimento).",
+                    C: "Art. 254 (suspeição).",
+                    D: "Art. 474, § 3º (uso de algemas no Júri - embora este artigo não esteja no escopo, a lógica de poder de polícia se conecta ao Art. 251).",
+                    E: "Art. 261 (direito a defensor).",
+                    F: "Art. 265 (abandono pelo defensor)."
+                },
+                correctAnswer: "D",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 474, § 3º CPP (e Art. 251)",
+                    transcription: "Art. 474. [...] § 3º <span class=\"highlight-article\">NÃO se permitirá o uso de ALGEMAS</span> no acusado durante o período em que permanecer no plenário do júri, <span class=\"highlight-article\">SALVO se ABSOLUTAMENTE necessário</span> à ordem dos trabalhos...",
+                    justification: "Embora o Art. 251 (A) trate do poder de polícia geral do juiz (p. 2 PDF) para manter a ordem, o Art. 474, § 3º (citado no PDF p. 61) trata especificamente da restrição ao uso de algemas no plenário do Júri, sendo a base legal direta da SV 11.",
+                    page: "p. 61 (PDF) (contexto Art. 251)"
+                }
+            },
+            {
+                questionNumber: 42,
+                question: "O Promotor de Justiça Dr. Silva é casado com a Juíza Dra. Lima. Em qual das seguintes situações Dr. Silva estaria impedido de funcionar no processo, conforme o Art. 258 do CPP?",
+                options: {
+                    A: "Se Dra. Lima for a juíza do processo.",
+                    B: "Se Dra. Lima for advogada de uma das partes.",
+                    C: "Se Dra. Lima for testemunha no processo.",
+                    D: "Se Dra. Lima for perita no processo.",
+                    E: "Se Dra. Lima for delegada que presidiu o inquérito.",
+                    F: "Em todas as situações anteriores onde Dra. Lima atue e seja cônjuge do promotor."
+                },
+                correctAnswer: "A",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 258 CPP",
+                    transcription: "Art. 258. Os órgãos do Ministério Público <span class=\"highlight-article\">NÃO FUNCIONARÃO</span> nos processos em que o <span class=\"highlight-article\">juiz</span>... for seu <span class=\"highlight-article\">cônjuge</span>...",
+                    justification: "O Art. 258 (p. 7 PDF) veda expressamente a atuação do membro do MP (Dr. Silva) no processo em que o juiz (Dra. Lima) for seu cônjuge (A). Nas demais hipóteses, o impedimento seria da Dra. Lima (Art. 252, I), não do Dr. Silva.",
+                    page: "p. 7 (PDF)"
+                }
+            },
+            {
+                questionNumber: 43,
+                question: "A defesa técnica no processo penal, garantida pelo Art. 261 do CPP, é considerada:",
+                options: {
+                    A: "Disponível, podendo o réu renunciar a ela.",
+                    B: "Indisponível e irrenunciável.",
+                    C: "Disponível, se o réu possuir habilitação técnica (advogado).",
+                    D: "Indisponível, mas renunciável a critério do juiz.",
+                    E: "Obrigatória apenas para réus presos ou revéis.",
+                    F: "Facultativa em crimes de menor potencial ofensivo."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 261 CPP",
+                    transcription: "Art. 261. <span class=\"highlight-article\">NENHUM</span> acusado, ainda que ausente ou foragido, será processado ou julgado <span class=\"highlight-article\">SEM</span> defensor.",
+                    justification: "O Art. 261 (p. 8 PDF) estabelece que nenhum acusado pode ser julgado sem defensor, consagrando a defesa técnica como indisponível e irrenunciável (B), diferentemente da autodefesa (C).",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 44,
+                question: "O réu Pedro, sem advogado constituído, informa ao juiz que possui habilitação (é advogado inscrito na OAB) e deseja exercer sua própria defesa. Conforme o Art. 263 do CPP:",
+                options: {
+                    A: "O juiz deve nomear-lhe um defensor dativo obrigatoriamente.",
+                    B: "O juiz deve permitir a autodefesa, pois ele tem habilitação.",
+                    C: "A autodefesa só é permitida se o réu for pobre.",
+                    D: "A autodefesa é vedada no processo penal brasileiro.",
+                    E: "O juiz permitirá a autodefesa, mas nomeará um defensor dativo para supervisionar.",
+                    F: "O juiz deve primeiro consultar o Ministério Público sobre a permissão da autodefesa."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263 CPP",
+                    transcription: "Art. 263. Se o acusado não o tiver... ser-lhe-á nomeado defensor... <span class=\"highlight-article\">RESSALVADO</span> o seu direito de... <span class=\"highlight-article\">a si mesmo defender-se</span>, caso tenha <span class=\"highlight-article\">habilitação</span>.",
+                    justification: "O Art. 263 (p. 8 PDF) ressalva expressamente o direito do acusado de \"a si mesmo defender-se, caso tenha habilitação\" (inscrição na OAB).",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 45,
+                question: "A multa prevista no Art. 264 do CPP para o advogado ou solicitador que, nomeado pelo juiz, se recusa a prestar patrocínio sem motivo relevante, tem natureza:",
+                options: {
+                    A: "Penal (crime de desobediência).",
+                    B: "Administrativa-disciplinar (aplicada pela OAB).",
+                    C: "Processual (coercitiva, aplicada pelo juiz).",
+                    D: "Civil (indenizatória em favor do réu).",
+                    E: "Tributária (taxa pelo serviço não prestado).",
+                    F: "Constitucional (sanção por violação de múnus público)."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 264 CPP",
+                    transcription: "Art. 264. ...sob pena de <span class=\"highlight-article\">MULTA</span> de cem a quinhentos mil-réis... quando nomeados pelo Juiz.",
+                    justification: "A multa do Art. 264 (p. 8 PDF) é aplicada pelo próprio juiz (e não pela OAB, B) nos autos do processo, como sanção pelo descumprimento de um múnus público, tendo, portanto, natureza processual coercitiva (C).",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 46,
+                question: "Se o defensor constituído pelo réu não puder comparecer à audiência por motivo justificado (ex: doença comprovada por atestado), e provar o impedimento até a abertura da audiência, o que o juiz deverá fazer, em regra, conforme o Art. 265, §§ 1º e 2º?",
+                options: {
+                    A: "Nomear defensor substituto e realizar o ato.",
+                    B: "Adiar a audiência.",
+                    C: "Determinar a condução coercitiva do defensor.",
+                    D: "Intimar o réu para constituir novo defensor imediatamente.",
+                    E: "Oficiar à OAB para que indique um substituto.",
+                    F: "Realizar o ato sem a presença do defensor, garantindo o direito de apresentar alegações posteriormente."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265, §§ 1º e 2º CPP",
+                    transcription: "Art. 265. [...] § 1º A audiência <span class=\"highlight-article\">PODERÁ</span> ser adiada se, por <span class=\"highlight-article\">MOTIVO JUSTIFICADO</span>... § 2º Incumbe ao defensor provar o impedimento <span class=\"highlight-article\">ATÉ A ABERTURA DA AUDIÊNCIA</span>...",
+                    justification: "O Art. 265, § 1º, permite o adiamento se houver motivo justificado, e o § 2º (p. 9 PDF) exige que a prova desse impedimento seja feita \"ATÉ A ABERTURA DA AUDIÊNCIA\". Se ele o fizer (como na questão), o juiz deve adiar (B). Se não o fizer, o juiz nomeia substituto (A).",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 47,
+                question: "O impedimento do parente do juiz para funcionar como defensor (Art. 267) abrange parentes consanguíneos ou afins, em linha reta ou colateral, até que grau?",
+                options: {
+                    A: "Até o 2º grau, inclusive.",
+                    B: "Até o 3º grau, inclusive.",
+                    C: "Até o 4º grau, inclusive.",
+                    D: "Apenas linha reta, até o 3º grau.",
+                    E: "Apenas consanguíneos, até o 3º grau.",
+                    F: "Apenas o cônjuge e parentes de 1º grau."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 267 (c/c Art. 252, I) CPP",
+                    transcription: "Art. 267. Nos termos do art. 252, <span class=\"highlight-article\">NÃO funcionarão como defensores</span> os <span class=\"highlight-article\">PARENTES</span> do juiz. (Art. 252, I: ...parente, consanguíneo ou afim... <span class=\"highlight-article\">ATÉ o 3° GRAU</span>...)",
+                    justification: "O Art. 267 (p. 9 PDF) remete ao Art. 252. O Art. 252, I (p. 2 PDF), que trata de parentes que funcionaram como defensores, estabelece o limite de \"ATÉ o 3º GRAU, inclusive\".",
+                    page: "p. 2 e 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 48,
+                question: "A razão pela qual o Art. 252, III, impede o juiz de atuar no processo em que já funcionou como juiz de outra instância, pronunciando-se sobre a questão, é garantir:",
+                options: {
+                    A: "A celeridade processual.",
+                    B: "A imparcialidade objetiva, evitando pré-julgamento.",
+                    C: "A competência funcional do tribunal superior.",
+                    D: "O duplo grau de jurisdição.",
+                    E: "A economia processual.",
+                    F: "O princípio do promotor natural."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, III CPP",
+                    transcription: "Art. 252. [...] III- Tiver <span class=\"highlight-article\">funcionado como juiz de outra instância</span>, pronunciando-se... sobre a questão;",
+                    justification: "O impedimento (Art. 252) visa garantir a imparcialidade objetiva. No inciso III (p. 2 PDF), evita-se que o juiz (que já formou sua convicção) revise sua própria decisão em grau de recurso, evitando o pré-julgamento (B).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 49,
+                question: "Se um Desembargador é amigo íntimo de um dos advogados que atuam em um recurso sob sua relatoria, ele deverá:",
+                options: {
+                    A: "Declarar-se impedido (Art. 252).",
+                    B: "Declarar-se suspeito (Art. 254, I).",
+                    C: "Continuar no processo, pois a amizade é com o advogado, não com a parte.",
+                    D: "Consultar as partes sobre sua permanência no julgamento.",
+                    E: "Declarar-se suspeito apenas se a amizade for também com a parte representada pelo advogado.",
+                    F: "Declarar-se impedido apenas se o advogado for seu parente até 3º grau."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, I CPP",
+                    transcription: "Art. 254. O juiz dar-se-á por <span class=\"highlight-article\">SUSPEITO</span>... I- Se for <span class=\"highlight-article\">amigo íntimo</span>... de qualquer deles;",
+                    justification: "O Art. 254, I (p. 3 PDF), prevê a suspeição (e não impedimento, A) por amizade íntima \"de qualquer deles\", o que a doutrina estende aos advogados das partes (refutando C).",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 50,
+                question: "A exceção prevista no Art. 255 (manutenção do impedimento de sogro, padrasto, cunhado, genro ou enteado mesmo após divórcio sem descendentes) aplica-se:",
+                options: {
+                    A: "Apenas a casos de impedimento (Art. 252).",
+                    B: "Apenas a casos de suspeição (Art. 254).",
+                    C: "Tanto a casos de impedimento quanto de suspeição decorrentes desses vínculos.",
+                    D: "Apenas se o divórcio tiver ocorrido há menos de 2 anos.",
+                    E: "Apenas se a parte for o próprio ex-cônjuge.",
+                    F: "Apenas a parentes consanguíneos, não por afinidade."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 255 CPP",
+                    transcription: "Art. 255. O <span class=\"highlight-article\">IMPEDIMENTO ou SUSPEIÇÃO</span> decorrente de parentesco por afinidade cessará...",
+                    justification: "O caput do Art. 255 (p. 5 PDF) inicia mencionando \"O IMPEDIMENTO ou SUSPEIÇÃO\", indicando que a regra (inclusive a exceção \"GE, eu PESCU\" para divórcio sem descendentes) aplica-se a ambas as situações.",
+                    page: "p. 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 51,
+                question: "O mnemônico \"CURA da DEMANDA FASCISTA\" 1 refere-se às causas de:",
+                options: {
+                    A: "Impedimento do Juiz (Art. 252).",
+                    B: "Suspeição do Juiz (Art. 254).",
+                    C: "Nulidade absoluta no processo penal.",
+                    D: "Rejeição da denúncia (Art. 395).",
+                    E: "Absolvição sumária no Júri (Art. 415).",
+                    F: "Isenção do serviço do Júri (Art. 437)."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254 CPP",
+                    transcription: "(Tabela, coluna SUSPEIÇÃO, p. 5 PDF) Mnemônico: <span class=\"highlight-article\">CURA da DEMANDA FASCISTA!</span> CURADOR; DEMANDA; FATO ANÁLOGO; AMIGO ÍNTIMO; CREDOR OU DEVEDOR; INIMIGO CAPITAL; SÓCIO; TUTOR; ACONSELHAR.",
+                    justification: "O mnemônico \"CURA da DEMANDA FASCISTA\" está expressamente listado na Tabela Comparativa (p. 5 do PDF) como referente às causas de Suspeição do Juiz (Art. 254).",
+                    page: "p. 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 52,
+                question: "Dra. Beatriz, Promotora de Justiça, é prima do réu Carlos (4º grau). Ela pode atuar no processo contra ele?",
+                options: {
+                    A: "Não, pois o Art. 258 veda a atuação do MP se a parte for sua parente até o 4º grau.",
+                    B: "Sim, pois o Art. 258 veda a atuação do MP apenas se o parente for o juiz ou se o parentesco com a parte for até o 3º grau.",
+                    C: "Não, pois mesmo sendo 4º grau, configura suspeição por interesse no feito.",
+                    D: "Sim, mas deverá declarar sua suspeição por motivo de foro íntimo.",
+                    E: "Sim, pois as regras de impedimento/suspeição não se aplicam ao MP no tocante às partes.",
+                    F: "Não, a menos que o crime seja de ação penal privada."
+                },
+                correctAnswer: "B",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 258 CPP",
+                    transcription: "Art. 258. Os órgãos do Ministério Público NÃO FUNCIONARÃO nos processos em que o juiz ou qualquer das partes for seu cônjuge, ou parente... <span class=\"highlight-article\">ATÉ o 3° GRAU</span>, inclusive...",
+                    justification: "O Art. 258 (p. 7 PDF), que estende as vedações ao MP, limita o impedimento por parentesco com as partes (réu) ao 3º grau. Como prima é 4º grau (conforme nota \"ATENÇÃO!\" na p. 3 do PDF), não há impedimento legal.",
+                    page: "p. 7 (PDF)"
+                }
+            },
+            {
+                questionNumber: 53,
+                question: "O réu, ausente e citado por edital, pode ser julgado sem defensor constituído ou nomeado?",
+                options: {
+                    A: "Sim, pois está ausente e sua revelia supre a necessidade de defesa.",
+                    B: "Não, pois o Art. 261 veda o julgamento sem defensor, mesmo para o ausente ou foragido.",
+                    C: "Sim, mas apenas se o crime for de menor potencial ofensivo.",
+                    D: "Sim, mas o juiz deverá nomear um curador especial.",
+                    E: "Não, o processo ficará suspenso até que ele compareça ou constitua defensor (Art. 366).",
+                    F: "Sim, se ele foi intimado da data do julgamento por edital."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 261 CPP",
+                    transcription: "Art. 261. <span class=\"highlight-article\">NENHUM</span> acusado, <span class=\"highlight-article\">ainda que ausente ou foragido</span>, será processado ou julgado <span class=\"highlight-article\">SEM</span> defensor.",
+                    justification: "O Art. 261 (e o exemplo da Vunesp 2017 na p. 8 do PDF) é categórico ao afirmar que nenhum acusado, \"ainda que ausente ou foragido\", será julgado sem defensor (B). A opção (E) refere-se ao Art. 366, que suspende o processo, mas justamente para *evitar* o julgamento sem defesa.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 54,
+                question: "A exigência de manifestação fundamentada para a defesa técnica realizada por defensor público ou dativo (Art. 261, parágrafo único) visa:",
+                options: {
+                    A: "Diferenciar a atuação do defensor público/dativo daquela do defensor constituído.",
+                    B: "Assegurar a efetividade da defesa técnica, evitando manifestações genéricas ou protelatórias.",
+                    C: "Justificar o pagamento de honorários ao defensor dativo.",
+                    D: "Permitir o controle da atuação da Defensoria Pública pelo Judiciário.",
+                    E: "Facilitar o trabalho do Ministério Público na acusação.",
+                    F: "Aumentar a burocracia processual para réus hipossuficientes."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 261, Parágrafo único CPP",
+                    transcription: "Art. 261. [...] Parágrafo único. A defesa técnica, quando realizada por defensor público ou dativo, será sempre exercida através de <span class=\"highlight-article\">manifestação fundamentada</span>.",
+                    justification: "O parágrafo único do Art. 261 (p. 8 PDF) exige manifestação fundamentada de defensores dativos/públicos para garantir que a defesa seja efetiva e combativa (B), e não meramente formal, assegurando a ampla defesa.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 55,
+                question: "O advogado Dr. Jonas foi nomeado defensor dativo. Existe alguma situação em que ele poderia, justificadamente, recusar a nomeação sem sofrer a multa do Art. 264?",
+                options: {
+                    A: "Não, a nomeação é irrecusável.",
+                    B: "Sim, se alegar excesso de trabalho.",
+                    C: "Sim, se comprovar justo impedimento (motivo relevante), como doença ou conflito de interesses.",
+                    D: "Sim, se o réu não concordar com sua nomeação.",
+                    E: "Sim, if o crime imputado for hediondo.",
+                    F: "Sim, se ele não for especialista em direito criminal."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 264 CPP",
+                    transcription: "Art. 264. <span class=\"highlight-article\">SALVO MOTIVO RELEVANTE</span>, os advogados e solicitadores serão <span class=\"highlight-article\">OBRIGADOS</span>, sob pena de <span class=\"highlight-article\">MULTA</span>... a prestar seu patrocínio...",
+                    justification: "O Art. 264 (p. 8 PDF) prevê a obrigatoriedade da nomeação (múnus público) \"SALVO MOTIVO RELEVANTE\", permitindo a recusa justificada (C) em casos como doença, férias ou conflito ético de interesses.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 56,
+                question: "Qual a consequência processual imediata se o defensor, sem justo motivo, não comparece à audiência e não prova o impedimento até a sua abertura (Art. 265, § 2º)?",
+                options: {
+                    A: "O processo é anulado por cerceamento de defesa.",
+                    B: "O juiz adia a audiência obrigatoriamente.",
+                    C: "O juiz não adia o ato e nomeia defensor substituto, ainda que provisoriamente.",
+                    D: "O juiz suspende o processo e intima o réu a constituir novo defensor.",
+                    E: "O juiz determina a prisão do defensor por abandono de causa.",
+                    F: "O juiz comunica a OAB e aguarda a indicação de um substituto."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265, § 2º CPP",
+                    transcription: "Art. 265. [...] § 2º Incumbe ao defensor provar o impedimento <span class=\"highlight-article\">ATÉ A ABERTURA DA AUDIÊNCIA</span>. <span class=\"highlight-article\">Não o fazendo</span>, o juiz <span class=\"highlight-article\">não determinará o adiamento</span> de ato algum do processo, devendo <span class=\"highlight-article\">nomear defensor substituto</span>...",
+                    justification: "O Art. 265, § 2º (e a nota \"ATENÇÃO!\" na p. 10 do PDF) estabelece que, se o defensor faltar sem justificar até a abertura, o juiz não adiará o ato (B) e nomeará um defensor substituto (C).",
+                    page: "p. 9-10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 57,
+                question: "A possibilidade de o acusado indicar seu defensor por ocasião do interrogatório, dispensando o instrumento de mandato (Art. 266), é uma medida que visa facilitar:",
+                options: {
+                    A: "O trabalho do cartório judicial.",
+                    B: "A cobrança de honorários pelo advogado.",
+                    C: "O exercício do direito de defesa, simplificando a constituição do advogado.",
+                    D: "O controle da OAB sobre a atuação dos advogados.",
+                    E: "A atuação do Ministério Público.",
+                    F: "A identificação do defensor nos autos."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 266 CPP",
+                    transcription: "Art. 266. A constituição de defensor <span class=\"highlight-article\">INDEPENDERÁ</span> de instrumento de mandato, <span class=\"highlight-article\">SE</span> o acusado o indicar por ocasião do <span class=\"highlight-article\">interrogatório</span>.",
+                    justification: "A dispensa do mandato (Art. 266), conhecida como procuração apud acta (explicado na p. 9 do PDF), simplifica a formalidade da constituição do advogado, facilitando o imediato exercício do direito de defesa (C).",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 58,
+                question: "A proibição de parentes do juiz atuarem como defensores no processo (Art. 267) é uma regra que complementa diretamente qual causa de impedimento do próprio juiz (Art. 252)?",
+                options: {
+                    A: "Art. 252, I (juiz impedido se parente funcionou como defensor).",
+                    B: "Art. 252, II (juiz impedido se ele próprio funcionou como defensor).",
+                    C: "Art. 252, III (juiz impedido se funcionou em outra instância).",
+                    D: "Art. 252, IV (juiz impedido se ele ou parente for parte).",
+                    E: "Nenhuma, pois são regras independentes.",
+                    F: "Ambas I e IV."
+                },
+                correctAnswer: "A",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 267 (c/c Art. 252, I) CPP",
+                    transcription: "Art. 267. Nos termos do art. 252, <span class=\"highlight-article\">NÃO funcionarão como defensores</span> os <span class=\"highlight-article\">PARENTES</span> do juiz. (Art. 252, I: O juiz NÃO PODERÁ... se... parente... tiver <span class=\"highlight-article\">funcionado como defensor</span>...)",
+                    justification: "O Art. 267 (p. 9 PDF) veda o parente de ser defensor, e o Art. 252, I (p. 2 PDF) impede o juiz se o parente foi defensor. São regras 'espelho' que visam impedir a atuação conjunta de juiz e parente-advogado no mesmo processo.",
+                    page: "p. 2 e 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 59,
+                question: "Sr. Almeida, técnico judiciário, precisa despachar com o Juiz Dr. Bastos sobre um processo em que o réu é seu irmão. Sr. Almeida pode praticar atos ordinatórios (como juntada de petições ou expedição de ofícios) nesse processo?",
+                options: {
+                    A: "Sim, pois o Art. 274 só estende a suspeição, e o parentesco com a parte é causa de impedimento (Art. 252, IV).",
+                    B: "Não, pois mesmo que o Art. 274 mencione apenas suspeição, a situação análoga ao impedimento do juiz (Art. 252, IV) recomenda o afastamento por cautela.",
+                    C: "Sim, pois o Art. 274 aplica-se apenas a serventuários (escrivães), não a técnicos judiciários.",
+                    D: "Não, pois o parentesco em linha colateral até 3º grau com a parte gera suspeição (Art. 254, III, por analogia) aplicável ao funcionário (Art. 274).",
+                    E: "Sim, pois a suspeição do Art. 274 só se aplicaria se ele fosse amigo íntimo ou inimigo do réu.",
+                    F: "Sim, desde que autorizado expressamente pelo Juiz Dr. Bastos."
+                },
+                correctAnswer: "D",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 (c/c Art. 254, III) CPP",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span>... estendem-se aos SERVENTUÁRIOS e <span class=\"highlight-article\">funcionários da justiça</span>... (Art. 254, III: ...parente... ATÉ o 3º GRAU...)",
+                    justification: "Embora o parentesco com a parte (irmão, 2º grau) seja causa de impedimento para o juiz (Art. 252, IV), o Art. 274 (p. 10 PDF) estende aos funcionários apenas a suspeição (Art. 254). A situação se enquadra por analogia no Art. 254, III (parente até 3º grau), gerando suspeição (D).",
+                    page: "p. 3 e 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 60,
+                question: "Qual o grau máximo de parentesco, em linha colateral, que gera impedimento para o juiz atuar no processo se esse parente tiver funcionado como autoridade policial? (Art. 252, I)",
+                options: {
+                    A: "1º grau.",
+                    B: "2º grau.",
+                    C: "3º grau.",
+                    D: "4º grau.",
+                    E: "Não há limite de grau para autoridade policial.",
+                    F: "O impedimento só ocorre se o próprio juiz tiver sido autoridade policial."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, I CPP",
+                    transcription: "Art. 252. O juiz NÃO PODERÁ... I - Tiver funcionado seu... parente... em linha reta ou colateral <span class=\"highlight-article\">ATÉ o 3° GRAU</span>, inclusive, como... autoridade policial...",
+                    justification: "O Art. 252, I (p. 2 PDF), define expressamente o limite de parentesco em \"ATÉ o 3º GRAU, inclusive\" para as funções ali listadas, incluindo \"autoridade policial\".",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 61,
+                question: "O Juiz Dr. Vítor foi promovido a Desembargador. Um recurso de apelação é distribuído a ele. Ao analisar o caso, ele percebe que a sentença apelada foi proferida por ele mesmo, quando ainda atuava em primeira instância. Ele está impedido de julgar a apelação?",
+                options: {
+                    A: "Não, pois agora atua em instância superior.",
+                    B: "Sim, conforme Art. 252, III, pois funcionou como juiz de outra instância, pronunciando-se sobre a questão.",
+                    C: "Não, a menos que sua sentença tenha sido totalmente reformada em embargos de declaração.",
+                    D: "Sim, mas apenas se a sentença tiver sido condenatória.",
+                    E: "Não, pois o impedimento do Art. 252, III aplica-se apenas se ele tiver atuado como juiz de instrução.",
+                    F: "Sim, configurando suspeição por interesse no resultado do recurso."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, III CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span>... III- Tiver <span class=\"highlight-article\">funcionado como juiz de outra instância</span>, pronunciando-se... sobre a questão;",
+                    justification: "O Art. 252, III (p. 2 PDF), veda exatamente essa situação: o juiz (agora Desembargador) funcionou \"como juiz de outra instância\" (primeira instância) pronunciando-se sobre a questão (a sentença), gerando impedimento (B).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 62,
+                question: "A situação do juiz que é tutor do réu configura qual hipótese legal?",
+                options: {
+                    A: "Impedimento (Art. 252, IV - interesse direto).",
+                    B: "Suspeição (Art. 254, V - tutor de qualquer das partes).",
+                    C: "Impedimento (Art. 252, I - auxiliar da justiça).",
+                    D: "Suspeição (Art. 254, III - demanda relacionada).",
+                    E: "Nenhuma das anteriores, devendo o juiz apenas se declarar suspeito por foro íntimo.",
+                    F: "Impedimento, pois equivale a ser parte no processo."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, V CPP",
+                    transcription: "Art. 254. O juiz dar-se-á por <span class=\"highlight-article\">SUSPEITO</span>... V- Se for... <span class=\"highlight-article\">tutor</span> ou curador, de qualquer das partes;",
+                    justification: "O Art. 254, V (p. 3 PDF), lista expressamente \"tutor ou curador, de qualquer das partes\" como causa de suspeição (B), conforme indicado no mnemônico \"CURA da DEMANDA FASCISTA\" (p. 5 PDF).",
+                    page: "p. 3 e 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 63,
+                question: "A dissolução do casamento por morte de um dos cônjuges cessa o impedimento ou suspeição decorrente do parentesco por afinidade com os parentes do falecido? (Interpretação do Art. 255)",
+                options: {
+                    A: "Sim, cessa em qualquer caso, pois o vínculo se extingue com a morte.",
+                    B: "Não, a morte não dissolve o vínculo para fins de impedimento/suspeição.",
+                    C: "Sim, mas apenas se não houver descendentes.",
+                    D: "O Art. 255 trata apenas de divórcio, não de morte; aplica-se a regra geral de extinção do vínculo.",
+                    E: "Não, o impedimento/suspeição permanece, especialmente para sogro, padrasto, cunhado, genro ou enteado.",
+                    F: "Sim, mas o juiz ainda pode se declarar suspeito por foro íntimo."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 255 CPP",
+                    transcription: "Art. 255. O IMPEDIMENTO ou SUSPEIÇÃO... cessará pela <span class=\"highlight-article\">dissolução do casamento</span>... <span class=\"highlight-article\">SALVO sobrevindo descendentes</span>...",
+                    justification: "O Art. 255 (p. 5 PDF) usa o termo \"dissolução do casamento\" (que abrange morte e divórcio) e estabelece que o vínculo cessa, \"SALVO sobrevindo descendentes\" (Situação 3, p. 5 PDF), caso em que o impedimento/suspeição permanece.",
+                    page: "p. 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 64,
+                question: "O Promotor de Justiça Dr. André, antes de ingressar no MP, advogou para a empresa \"Construções Ltda\". Anos depois, já como promotor, recebe um inquérito para análise onde a mesma empresa figura como vítima de um crime ambiental. Dr. André pode oferecer a denúncia?",
+                options: {
+                    A: "Sim, pois sua atuação como advogado foi anterior ao ingresso no MP.",
+                    B: "Não, pois o Art. 258 estende ao MP o impedimento do Art. 252, II (ter desempenhado a função de advogado).",
+                    C: "Sim, pois o impedimento do Art. 252, II só se aplica se ele tivesse sido advogado da parte no mesmo processo.",
+                    D: "Não, pois configura suspeição por ter aconselhado a parte (Art. 254, IV).",
+                    E: "Sim, desde que não haja mais vínculo societário ou contratual com a empresa.",
+                    F: "Não, a menos que obtenha autorização do Procurador-Geral de Justiça."
+                },
+                correctAnswer: "B",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 258 (c/c Art. 252, II) CPP",
+                    transcription: "Art. 258. ...a eles [MP] se estendem... as prescrições relativas... aos <span class=\"highlight-article\">IMPEDIMENTOS</span> dos juízes. (Art. 252, II: O juiz NÃO PODERÁ... II - Ele próprio houver desempenhado qualquer dessas funções [advogado]...)",
+                    justification: "O Art. 258 (p. 7 PDF) estende ao MP os impedimentos do Art. 252. O Art. 252, II (p. 2 PDF), impede a atuação de quem \"houver desempenhado\" a função de advogado (B). Embora a jurisprudência possa mitigar (C), a literalidade da lei (B) é o gabarito mais provável.",
+                    page: "p. 2 e 7 (PDF)"
+                }
+            },
+            {
+                questionNumber: 65,
+                question: "O réu, citado pessoalmente, não apresenta resposta à acusação no prazo legal e não constitui advogado. O que o juiz deve fazer?",
+                options: {
+                    A: "Decretar a revelia e prosseguir o feito sem defensor.",
+                    B: "Suspender o processo e o prazo prescricional (Art. 366).",
+                    C: "Nomear-lhe defensor (Art. 396-A, § 2º - implícito pela necessidade de resposta).",
+                    D: "Determinar nova citação, por hora certa.",
+                    E: "Determinar a condução coercitiva do réu para que justifique a omissão.",
+                    F: "Absolver sumariamente o réu por falta de defesa."
+                },
+                correctAnswer: "C",
+                category: "Procedimentos",
+                explanation: {
+                    article: "Art. 396-A, § 2º CPP",
+                    transcription: "Art. 396-A. [...] § 2º <span class=\"highlight-article\">NÃO</span> apresentada a resposta no prazo legal, ou se o acusado, citado, não constituir defensor, o juiz <span class=\"highlight-article\">nomeará defensor</span> para oferecê-la...",
+                    justification: "Conforme o Art. 396-A, § 2º (p. 28 PDF), se o réu, citado pessoalmente (diferente do Art. 366, B), não apresentar resposta nem constituir defensor, o juiz nomeará defensor (dativo/público) para apresentar a resposta.",
+                    page: "p. 28 (PDF)"
+                }
+            },
+            {
+                questionNumber: 66,
+                question: "O advogado dativo nomeado (Art. 263) pode cobrar honorários do Estado?",
+                options: {
+                    A: "Não, a nomeação é um múnus público gratuito.",
+                    B: "Sim, os honorários são devidos pelo Estado, conforme tabela da OAB ou arbitramento judicial.",
+                    C: "Não, os honorários são devidos pelo réu, mesmo que pobre (Art. 263, parágrafo único).",
+                    D: "Sim, mas apenas se o réu for absolvido.",
+                    E: "Não, os honorários só são pagos se houver previsão em convênio entre a OAB e a Defensoria.",
+                    F: "Sim, mas o valor é fixado exclusivamente pelo juiz, sem Tabela da OAB."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263, Parágrafo único CPP",
+                    transcription: "Art. 263. [...] Parágrafo único. O acusado, que <span class=\"highlight-article\">NÃO FOR POBRE</span>, será obrigado a pagar os honorários...",
+                    justification: "O Art. 263, parágrafo único (p. 8 PDF), obriga o réu não pobre a pagar. Por exclusão, se o réu for pobre (regra da nomeação dativa), os honorários são devidos pelo Estado (B), não pelo réu pobre (C) nem sendo um serviço gratuito (A).",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 67,
+                question: "A obrigatoriedade de prestar patrocínio aos acusados quando nomeado pelo juiz (Art. 264) aplica-se a quais profissionais?",
+                options: {
+                    A: "Apenas advogados inscritos na OAB.",
+                    B: "Apenas Defensores Públicos.",
+                    C: "Advogados e solicitadores.",
+                    D: "Advogados, solicitadores e estagiários de direito.",
+                    E: "Apenas advogados com mais de 5 anos de inscrição.",
+                    F: "Apenas advogados voluntários cadastrados no fórum."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 264 CPP",
+                    transcription: "Art. 264. ...os <span class=\"highlight-article\">advogados e solicitadores</span> serão <span class=\"highlight-article\">OBRIGADOS</span>... a prestar seu patrocínio...",
+                    justification: "O texto do Art. 264 (p. 8 PDF) menciona expressamente \"advogados e solicitadores\" (C).",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 68,
+                question: "Se o defensor abandonar o processo (Art. 265), e o réu, intimado, não for localizado para constituir novo advogado, o que o juiz fará?",
+                options: {
+                    A: "Suspenderá o processo até a localização do réu.",
+                    B: "Nomeará defensor público ou advogado dativo para a sua defesa.",
+                    C: "Decretará a prisão preventiva do réu por fuga.",
+                    D: "Extinguirá o processo por abandono.",
+                    E: "Determinará a citação por edital do réu para constituir advogado.",
+                    F: "Oficiará à OAB para que indique um defensor."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265, § 3º CPP",
+                    transcription: "Art. 265. [...] § 3º Em caso de abandono... o acusado será INTIMADO... e, na hipótese de <span class=\"highlight-article\">não ser localizado</span>, deverá ser <span class=\"highlight-article\">nomeado defensor público ou advogado dativo</span>...",
+                    justification: "O Art. 265, § 3º (e nota \"ATENÇÃO!\" na p. 10 do PDF) prevê exatamente essa hipótese: abandono, tentativa de intimação do réu, e, \"na hipótese de não ser localizado\", nomeação de defensor dativo/público (B).",
+                    page: "p. 9-10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 69,
+                question: "A dispensa do instrumento de mandato quando o acusado indica o defensor no interrogatório (Art. 266) aplica-se:",
+                options: {
+                    A: "Apenas se o defensor indicado estiver presente no ato.",
+                    B: "Mesmo que o defensor indicado não esteja presente no ato.",
+                    C: "Apenas para defensor público ou dativo.",
+                    D: "Apenas para crimes de menor potencial ofensivo.",
+                    E: "Apenas se o acusado for menor de 21 anos.",
+                    F: "Apenas se o juiz concordar expressamente."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 266 CPP",
+                    transcription: "Art. 266. A constituição de defensor <span class=\"highlight-article\">INDEPENDERÁ</span> de instrumento de mandato, <span class=\"highlight-article\">SE</span> o acusado o indicar por ocasião do <span class=\"highlight-article\">interrogatório</span>.",
+                    justification: "O Art. 266 (e a explicação na p. 9 do PDF) não impõe como condição que o advogado indicado esteja presente no ato do interrogatório (A), bastando a indicação pelo acusado (B).",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 70,
+                question: "O impedimento do parente do juiz para atuar como defensor (Art. 267) é uma causa de:",
+                options: {
+                    A: "Nulidade absoluta, arguível a qualquer tempo.",
+                    B: "Nulidade relativa, dependente de arguição e prejuízo.",
+                    C: "Mera irregularidade administrativa.",
+                    D: "Suspeição do defensor, não impedimento.",
+                    E: "Impedimento do juiz, não do defensor.",
+                    F: "Incompatibilidade ética, a ser apurada pela OAB."
+                },
+                correctAnswer: "A",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 267 (c/c Art. 252) CPP",
+                    transcription: "Art. 267. Nos termos do art. 252...",
+                    justification: "O Art. 267 (p. 9 PDF) remete ao Art. 252, que trata de impedimento. As causas de impedimento (violação da imparcialidade objetiva) geram nulidade absoluta (A), diferentemente da suspeição (B, D).",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 71,
+                question: "O Sr. Carlos, contador judicial (funcionário da justiça), descobre que um dos réus em um processo de peculato é seu irmão. Ele deve comunicar o fato e abster-se de realizar cálculos ou perícias contábeis naquele feito?",
+                options: {
+                    A: "Não, pois contadores não estão sujeitos às regras de suspeição do Art. 274.",
+                    B: "Sim, pois o parentesco com a parte pode configurar suspeição (por analogia ao Art. 254, III) e esta se estende aos funcionários (Art. 274).",
+                    C: "Não, pois o Art. 274 só se aplica a escrivães e oficiais de justiça.",
+                    D: "Sim, mas apenas se ele for perito oficial, não mero contador do juízo.",
+                    E: "Não, a menos que ele tenha interesse direto no resultado financeiro do processo.",
+                    F: "Sim, mas apenas se o juiz determinar seu afastamento."
+                },
+                correctAnswer: "B",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 (c/c Art. 254, III) CPP",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span>... estendem-se aos SERVENTUÁRIOS e <span class=\"highlight-article\">funcionários da justiça</span>... (Art. 254, III: ...parente... ATÉ o 3º GRAU...)",
+                    justification: "O Art. 274 (p. 10 PDF) estende a suspeição (Art. 254) aos \"funcionários da justiça\" (contador). O parentesco (irmão, 2º grau) se enquadra por analogia no Art. 254, III (limite de 3º grau), gerando a suspeição (B).",
+                    page: "p. 3 e 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 72,
+                question: "A requisição da força pública pelo juiz (Art. 251) pode ser feita para:",
+                options: {
+                    A: "Auxiliar na investigação de crimes ocorridos fora do fórum.",
+                    B: "Cumprir mandados de prisão expedidos por outros juízos.",
+                    C: "Garantir a ordem e a segurança durante os atos processuais sob sua presidência.",
+                    D: "Realizar a segurança pessoal do magistrado fora do expediente forense.",
+                    E: "Fiscalizar o cumprimento de penas alternativas.",
+                    F: "Substituir a função da polícia judiciária na colheita de provas."
+                },
+                correctAnswer: "C",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 251 CPP",
+                    transcription: "Art. 251. Ao juiz incumbirá prover à regularidade do processo e <span class=\"highlight-article\">manter a ordem</span> no curso dos respectivos <span class=\"highlight-article\">atos</span>... requisitar a FORÇA PÚBLICA.",
+                    justification: "A finalidade expressa do Art. 251 (p. 2 PDF) é \"manter a ordem no curso dos respectivos atos\" (C), sendo esta uma atividade administrativa nos limites da audiência ou sessão.",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 73,
+                question: "Qual o objetivo principal das regras de impedimento (Art. 252) e suspeição (Art. 254)?",
+                options: {
+                    A: "Punir magistrados que atuam com parcialidade.",
+                    B: "Acelerar o andamento dos processos.",
+                    C: "Assegurar a imparcialidade do julgador e a credibilidade da justiça.",
+                    D: "Facilitar o trabalho das partes na produção de provas.",
+                    E: "Evitar a anulação de sentenças por erros de procedimento.",
+                    F: "Definir a competência territorial e material do juízo."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252 e 254 CPP",
+                    transcription: "(Contexto dos Artigos)",
+                    justification: "Todo o regramento do Art. 252 (impedimento objetivo) e Art. 254 (suspeição subjetiva) visa garantir a imparcialidade do julgador (C), que é pilar do devido processo legal e da credibilidade da justiça.",
+                    page: "p. 2-5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 74,
+                question: "O Juiz Dr. Mário é credor do advogado Dr. João. Dr. João atua como defensor do réu Pedro em um processo perante Dr. Mário. Essa situação configura:",
+                options: {
+                    A: "Impedimento do Juiz Dr. Mário (Art. 252).",
+                    B: "Suspeição do Juiz Dr. Mário (Art. 254, V - credor da parte).",
+                    C: "Suspeição do Advogado Dr. João.",
+                    D: "Nenhuma hipótese legal de impedimento ou suspeição, pois a relação é com o advogado, não com a parte.",
+                    E: "Suspeição do Juiz Dr. Mário, mas apenas se a dívida for de valor elevado.",
+                    F: "Impedimento do Advogado Dr. João de atuar no processo."
+                },
+                correctAnswer: "D",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, V CPP",
+                    transcription: "Art. 254. [...] V- Se for credor ou devedor... de qualquer das <span class=\"highlight-article\">partes</span>;",
+                    justification: "O Art. 254, V (p. 3 PDF), prevê suspeição se o juiz for credor \"de qualquer das partes\" (réu, querelante, assistente). O material não estende essa suspeição específica (ser credor) ao advogado (D), diferentemente da amizade/inimizade (Art. 254, I, \"qualquer deles\").",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 75,
+                question: "Se, em um juízo coletivo, dois desembargadores são sogro e genro, eles podem compor a mesma turma julgadora? (Art. 253)",
+                options: {
+                    A: "Sim, pois o Art. 253 veda apenas parentesco consanguíneo.",
+                    B: "Não, pois são parentes por afinidade em linha reta (1º grau), estando impedidos de servir no mesmo processo.",
+                    C: "Sim, pois o Art. 253 só impede de servir no mesmo processo, não na mesma turma.",
+                    D: "Não, pois o Art. 253 veda parentesco até o 3º grau, incluindo afinidade.",
+                    E: "Sim, desde que se declarem suspeitos reciprocamente.",
+                    F: "Não, a menos que um deles seja o presidente da turma."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 253 CPP",
+                    transcription: "Art. 253. Nos <span class=\"highlight-article\">JUÍZOS COLETIVOS</span>, não poderão servir no <span class=\"highlight-article\">MESMO PROCESSO</span>... (E \"ATENÇÃO!\", p. 3 PDF):...nada impede que eles funcionem no mesmo tribunal.",
+                    justification: "Sogro e genro (afinidade, 1º grau) estão no limite do Art. 253 (D e B estão corretas quanto ao impedimento *no processo*). Contudo, a vedação (e a nota \"ATENÇÃO!\" na p. 3 do PDF) impede-os de atuar no \"mesmo processo\", mas não de \"compor a mesma turma julgadora\" (C), que é o órgão.",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 76,
+                question: "O fato de o juiz ter negado um pedido de habeas corpus anteriormente impetrado pelo réu configura causa de impedimento ou suspeição para o julgamento da ação penal principal?",
+                options: {
+                    A: "Sim, configura impedimento (Art. 252, III).",
+                    B: "Sim, configura suspeição (Art. 254, IV - aconselhou a parte).",
+                    C: "Não, o julgamento de habeas corpus não se enquadra nas hipóteses legais de impedimento ou suspeição por si só.",
+                    D: "Sim, configura suspeição por inimizade capital (Art. 254, I).",
+                    E: "Sim, configura impedimento por interesse no feito (Art. 252, IV).",
+                    F: "Sim, mas apenas se o habeas corpus tiver sido denegado liminarmente."
+                },
+                correctAnswer: "C",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252 e 254 CPP",
+                    transcription: "(Análise dos Artigos)",
+                    justification: "A atuação jurisdicional regular, como julgar um habeas corpus conexo ao feito, não se enquadra nas causas taxativas de impedimento (Art. 252) ou suspeição (Art. 254). O Art. 252, III (A) refere-se a atuar em outra instância e depois revisar, o que não é o caso.",
+                    page: "p. 2-3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 77,
+                question: "O Promotor de Justiça Dr. Carlos atuou na fase de investigação preliminar, requisitando diligências à autoridade policial. Posteriormente, ele pode oferecer a denúncia no mesmo caso?",
+                options: {
+                    A: "Não, pois configura impedimento análogo ao do juiz (Art. 252, II).",
+                    B: "Sim, pois a atuação na investigação é função inerente ao Ministério Público e não gera impedimento ou suspeição para a ação penal.",
+                    C: "Não, pois configura suspeição por ter previamente formado sua convicção.",
+                    D: "Sim, mas não poderá atuar na fase judicial (audiências e julgamento).",
+                    E: "Não, a menos que outro promotor revise e concorde com a denúncia.",
+                    F: "Sim, mas apenas se não tiver requisitado medidas cautelares (busca, interceptação)."
+                },
+                correctAnswer: "B",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 257 e 258 CPP",
+                    transcription: "(Análise dos Artigos)",
+                    justification: "O Art. 258 (p. 7 PDF) estende os impedimentos do Art. 252 ao MP, mas o Art. 252, II (A) impede quem atuou como \"autoridade policial\" ou \"juiz\", não o promotor que investiga, pois esta é sua função constitucional (implícita no Art. 257, p. 6 PDF) e legal.",
+                    page: "p. 6-7 (PDF)"
+                }
+            },
+            {
+                questionNumber: 78,
+                question: "A garantia de que nenhum acusado será processado ou julgado sem defensor (Art. 261) abrange também:",
+                options: {
+                    A: "A fase de inquérito policial.",
+                    B: "A execução penal.",
+                    C: "Processos administrativos disciplinares.",
+                    D: "Ações civis ex delicto.",
+                    E: "Processos de competência originária dos tribunais.",
+                    F: "Ações penais privadas."
+                },
+                correctAnswer: "F",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 261 CPP",
+                    transcription: "Art. 261. <span class=\"highlight-article\">NENHUM acusado</span>... será <span class=\"highlight-article\">processado</span> ou julgado <span class=\"highlight-article\">SEM</span> defensor.",
+                    justification: "O Art. 261 (p. 8 PDF) é amplo e se aplica a todo \"acusado\" em \"processo\" ou \"julgamento\", o que inclui as ações penais privadas (F), pois a indisponibilidade da defesa técnica visa proteger o réu.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 79,
+                question: "Se o advogado constituído pelo réu renuncia ao mandato, o que deve ocorrer?",
+                options: {
+                    A: "O juiz nomeia imediatamente um defensor dativo.",
+                    B: "O processo fica suspenso até que o réu constitua novo advogado.",
+                    C: "O réu deve ser intimado para constituir novo advogado, e, se não o fizer, ser-lhe-á nomeado defensor.",
+                    D: "O advogado renunciante continua responsável pela defesa por mais 10 dias.",
+                    E: "O Ministério Público assume a defesa do réu.",
+                    F: "O processo é extinto por falta de defesa."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263 e 265 CPP",
+                    transcription: "(Contexto dos Artigos)",
+                    justification: "A renúncia (diferente do abandono do Art. 265, § 3º) exige a intimação do réu para constituir novo advogado. Se este permanecer inerte, o juiz nomeará um defensor (Art. 263, p. 8 PDF), garantindo a regra do Art. 261 (nenhum réu sem defensor).",
+                    page: "p. 8-9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 80,
+                question: "A multa prevista no Art. 265 para o defensor que abandona o processo é aplicada:",
+                options: {
+                    A: "Pela OAB, em processo disciplinar.",
+                    B: "Pelo Juiz, nos próprios autos do processo criminal.",
+                    C: "Pelo Ministério Público, mediante ação própria.",
+                    D: "Pelo Tribunal de Justiça, em grau de recurso.",
+                    E: "Não há multa prevista no Art. 265, apenas infração disciplinar.",
+                    F: "Pelo Conselho Nacional de Justiça (CNJ)."
+                },
+                correctAnswer: "E",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265 vs Art. 264 CPP",
+                    transcription: "Art. 265. O defensor NÃO PODERÁ abandonar o processo... sob pena de responder por <span class=\"highlight-article\">infração disciplinar</span>... (Art. 264: ...sob pena de <span class=\"highlight-article\">MULTA</span>...)",
+                    justification: "Conforme o Art. 265, caput (p. 9 PDF), a sanção para o abandono do processo é a \"infração disciplinar\" (OAB), não havendo previsão de multa nesse artigo (E). A multa prevista no Art. 264 (p. 8 PDF) aplica-se ao dativo que recusa a nomeação.",
+                    page: "p. 8-9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 81,
+                question: "O Sr. Joaquim, testemunha em um processo criminal, exerce a função de Oficial de Justiça na mesma comarca, mas em vara diferente. Ele está impedido ou suspeito de depor?",
+                options: {
+                    A: "Sim, está impedido por ser auxiliar da justiça (Art. 252, I).",
+                    B: "Sim, está suspeito por ter interesse no feito (Art. 254, VI).",
+                    C: "Não, as regras de impedimento e suspeição aplicam-se a quem atua no processo, não a testemunhas que são funcionários.",
+                    D: "Sim, está impedido se o juiz do processo for seu chefe hierárquico.",
+                    E: "Sim, está suspeito se for amigo íntimo do escrivão do processo (Art. 274).",
+                    F: "Não, mas seu depoimento terá valor probatório reduzido."
+                },
+                correctAnswer: "C",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 CPP",
+                    transcription: "Art. 274. As prescrições sobre SUSPEIÇÃO... estendem-se aos SERVENTUÁRIOS e funcionários da justiça, <span class=\"highlight-article\">no que lhes for aplicável</span>.",
+                    justification: "O Art. 274 (p. 10 PDF) aplica a suspeição aos funcionários \"no que lhes for aplicável\", ou seja, quando eles atuam *naquele* processo (ex: escrivão, oficial de justiça do feito). As regras não se aplicam a ele na condição de testemunha (C), pois ali ele não está praticando ato funcional no feito.",
+                    page: "p. 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 82,
+                question: "Pode o juiz requisitar força policial (Art. 251) para garantir o cumprimento de uma ordem de busca e apreensão?",
+                options: {
+                    A: "Não, a força pública só pode ser usada para manter a ordem em audiências.",
+                    B: "Sim, o poder de requisitar a força pública abrange o cumprimento de suas determinações judiciais.",
+                    C: "Não, o cumprimento de mandados é função exclusiva da polícia judiciária.",
+                    D: "Sim, mas apenas se houver resistência comprovada ao cumprimento da ordem.",
+                    E: "Não, para busca e apreensão o juiz deve expedir ofício ao Delegado de Polícia.",
+                    F: "Sim, mas apenas em processos cíveis, não criminais."
+                },
+                correctAnswer: "B",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 251 CPP",
+                    transcription: "(Explicação, p. 2 PDF): ...requisitar o concurso da polícia... <span class=\"highlight-article\">para que se cumpram as suas determinações</span> no sentido de preservar a regularidade dos atos judiciais.",
+                    justification: "O Art. 251 (p. 2 PDF), conforme a explicação doutrinária, permite ao juiz requisitar a força pública não só para a ordem em audiência (A), mas também \"para que se cumpram as suas determinações\" judiciais (B).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 83,
+                question: "Se o juiz se declara suspeito por motivo de foro íntimo (não previsto expressamente no Art. 254), essa declaração:",
+                options: {
+                    A: "É inválida, pois as causas de suspeição são taxativas.",
+                    B: "É válida e deve ser aceita, remetendo-se os autos ao substituto legal.",
+                    C: "É válida, mas depende de homologação pelo Tribunal.",
+                    D: "É inválida, devendo o juiz indicar em qual inciso do Art. 254 sua suspeição se enquadra.",
+                    E: "É válida, mas as partes podem recorrer para manter o juiz no processo.",
+                    F: "É inválida, e o juiz pode ser responsabilizado por abandono de função."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254 CPP (Interpretação)",
+                    transcription: "(Análise do Art. 254)",
+                    justification: "Embora o Art. 254 (p. 3 PDF) liste um rol de suspeição (que não inclui o foro íntimo), a jurisprudência permite a declaração por foro íntimo (B) por ser matéria de consciência do magistrado, não precisando ser justificada (D).",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 84,
+                question: "O parentesco por afinidade em linha reta (sogro/sogra, genro/nora) gera impedimento ou suspeição em qual grau?",
+                options: {
+                    A: "1º grau.",
+                    B: "2º grau.",
+                    C: "3º grau.",
+                    D: "Não gera impedimento/suspeição, apenas o parentesco consanguíneo.",
+                    E: "Gera impedimento apenas para sogro/genro (Art. 255), não para sogra/nora.",
+                    F: "Gera suspeição em 1º grau, e impedimento em 2º grau."
+                },
+                correctAnswer: "A",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, I e 255 CPP",
+                    transcription: "(Análise dos Artigos)",
+                    justification: "O parentesco por afinidade em linha reta (sogro/genro) é contado como 1º grau (A), enquadrando-se nos limites do Art. 252, I (impedimento) e Art. 254, III (suspeição), e sendo objeto da regra específica do Art. 255 (p. 5 PDF).",
+                    page: "p. 2 e 5 (PDF)"
+                }
+            },
+            {
+                questionNumber: 85,
+                question: "O Ministério Público pode propor ação penal privada subsidiária da pública?",
+                options: {
+                    A: "Sim, em caso de negligência do querelante.",
+                    B: "Não, a titularidade da ação penal privada é exclusiva do ofendido ou seu representante legal.",
+                    C: "Sim, se a vítima for hipossuficiente.",
+                    D: "Não, o MP só pode aditar, repudiar ou oferecer denúncia substitutiva (Art. 29).",
+                    E: "Sim, se houver requisição do Ministro da Justiça.",
+                    F: "Não, mas pode atuar como assistente do querelante."
+                },
+                correctAnswer: "B",
+                category: "Ministério Público",
+                explanation: {
+                    article: "Art. 29 CPP",
+                    transcription: "Art. 29. Será admitida <span class=\"highlight-article\">ação privada</span> [pelo ofendido]... cabendo ao Ministério Público aditar... repudiá-la... retomar a ação...",
+                    justification: "O Art. 29 (citado na p. 6 do PDF) deixa claro que a titularidade para *propor* a ação privada subsidiária é exclusiva do ofendido (B). Ao MP cabe atuar como interveniente ou retomar a ação em caso de negligência (A, D), mas não propor a queixa.",
+                    page: "p. 6 (PDF)"
+                }
+            },
+            {
+                questionNumber: 86,
+                question: "Se o advogado nomeado como dativo for parente do juiz, aplica-se a vedação do Art. 267?",
+                options: {
+                    A: "Não, pois ele foi nomeado pelo juiz, não constituído pela parte.",
+                    B: "Sim, a vedação do Art. 267 aplica-se a qualquer defensor que seja parente do juiz, constituído ou nomeado.",
+                    C: "Não, a vedação aplica-se apenas ao defensor constituído.",
+                    D: "Sim, mas apenas se o parentesco for de 1º grau.",
+                    E: "Não, pois o defensor dativo atua em nome do Estado.",
+                    F: "Sim, mas o juiz pode afastar a vedação se não houver outro advogado na comarca."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 267 CPP",
+                    transcription: "Art. 267. Nos termos do art. 252, <span class=\"highlight-article\">NÃO funcionarão como defensores</span> os <span class=\"highlight-article\">PARENTES</span> do juiz.",
+                    justification: "O Art. 267 (p. 9 PDF) veda a atuação de \"defensores\" (gênero) que sejam parentes do juiz, não fazendo a lei distinção entre constituído (C) ou nomeado (dativo) (A), pois o objetivo é preservar a imparcialidade objetiva.",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 87,
+                question: "Um escrevente que seja amigo íntimo do Promotor de Justiça pode atuar em processos onde este promotor oficia?",
+                options: {
+                    A: "Sim, pois o Art. 274 só estende a suspeição em relação ao juiz.",
+                    B: "Não, pois a amizade íntima com o Promotor (parte) configura suspeição por analogia ao Art. 254, I, estendida pelo Art. 274.",
+                    C: "Sim, pois o MP não é considerado \"parte\" para fins de suspeição de serventuário.",
+                    D: "Não, pois configura impedimento funcional.",
+                    E: "Sim, desde que não tenha acesso a informações sigilosas da promotoria.",
+                    F: "Não, a menos que o Promotor expressamente autorize sua atuação."
+                },
+                correctAnswer: "B",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 (c/c Art. 254, I) CPP",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span>... estendem-se aos <span class=\"highlight-article\">SERVENTUÁRIOS</span>... (Art. 254, I: ...<span class=\"highlight-article\">amigo íntimo</span>... de qualquer deles;)",
+                    justification: "O Art. 274 (p. 10 PDF) estende a suspeição (Art. 254) aos escreventes. O Art. 254, I (p. 3 PDF), prevê suspeição por amizade íntima \"de qualquer deles\" (o que inclui o Promotor de Justiça, refutando A e C), gerando a suspeição do funcionário (B).",
+                    page: "p. 3 e 10 (PDF)"
+                }
+            },
+            {
+                questionNumber: 88,
+                question: "A atuação do juiz que serviu como testemunha no processo (Art. 252, II) gera:",
+                options: {
+                    A: "Suspeição, arguível pela parte prejudicada.",
+                    B: "Impedimento, gerando nulidade absoluta.",
+                    C: "Nulidade relativa, se comprovado prejuízo.",
+                    D: "Mera irregularidade, sem consequência processual.",
+                    E: "Impedimento, mas apenas se o depoimento foi desfavorável ao réu.",
+                    F: "Suspeição, que pode ser superada pela preclusão."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, II CPP",
+                    transcription: "Art. 252. O juiz <span class=\"highlight-article\">NÃO PODERÁ</span>... II - Ele próprio houver... servido como <span class=\"highlight-article\">testemunha</span>;",
+                    justification: "O Art. 252, II (p. 2 PDF), lista \"ter servido como testemunha\" como causa de impedimento (e não suspeição, A, F), que, por ser violação de imparcialidade objetiva, gera nulidade absoluta (B).",
+                    page: "p. 2 (PDF)"
+                }
+            },
+            {
+                questionNumber: 89,
+                question: "Se o juiz aconselhou uma das partes (Art. 254, IV), mas o conselho foi genérico sobre direitos processuais, sem adentrar o mérito da causa, ainda assim configura suspeição?",
+                options: {
+                    A: "Não, o aconselhamento que gera suspeição é sobre o mérito ou estratégia processual.",
+                    B: "Sim, qualquer tipo de aconselhamento a uma das partes gera suspeição.",
+                    C: "Não, pois o juiz tem o dever de esclarecer as partes sobre seus direitos.",
+                    D: "Sim, mas apenas se o conselho tiver sido prestado após o início do processo.",
+                    E: "Não, a menos que a parte aconselhada tenha obtido vantagem processual.",
+                    F: "Sim, e também configura impedimento por interesse no feito."
+                },
+                correctAnswer: "A",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254, IV CPP",
+                    transcription: "Art. 254. [...] IV - Se tiver <span class=\"highlight-article\">aconselhado</span> qualquer das partes;",
+                    justification: "O Art. 254, IV (p. 3 PDF), veda o \"aconselhamento\" que quebra a imparcialidade (sobre o mérito da causa ou estratégia). Esclarecimentos genéricos sobre direitos processuais (C) são dever do juiz e não configuram a suspeição (A).",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 90,
+                question: "A regra do Art. 253 (impedimento de juízes parentes em juízos coletivos) aplica-se também a Turmas Recursais de Juizados Especiais?",
+                options: {
+                    A: "Não, pois Juizados Especiais têm regramento próprio (Lei 9.099/95).",
+                    B: "Sim, pois são considerados \"juízos coletivos\" para fins de aplicação do CPP.",
+                    C: "Não, pois as Turmas Recursais não são consideradas \"processo\" no sentido do Art. 253.",
+                    D: "Sim, mas apenas se o parentesco for de 1º grau.",
+                    E: "Não, a menos que a Lei de Organização Judiciária local preveja expressamente.",
+                    F: "Sim, mas configura suspeição, não impedimento."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 253 CPP",
+                    transcription: "Art. 253. Nos <span class=\"highlight-article\">JUÍZOS COLETIVOS</span>, não poderão servir no <span class=\"highlight-article\">MESMO PROCESSO</span> os juízes que forem entre si parentes...",
+                    justification: "As Turmas Recursais (JECRIM) são \"juízos coletivos\" (B) compostos por juízes de 1º grau, aplicando-se o Art. 253 (p. 3 PDF) subsidiariamente, pois a Lei 9.099 (A) é omissa quanto a isso.",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 91,
+                question: "Qual a consequência se um juiz impedido (Art. 252) proferir uma decisão no processo?",
+                options: {
+                    A: "A decisão é válida, mas o juiz pode sofrer sanção administrativa.",
+                    B: "A decisão é anulável (nulidade relativa), se arguida pela parte prejudicada no prazo legal.",
+                    C: "A decisão é inexistente juridicamente.",
+                    D: "A decisão é nula (nulidade absoluta), devendo ser declarada de ofício ou a requerimento.",
+                    E: "A decisão é válida se favorável ao réu (princípio do favor rei).",
+                    F: "A decisão é válida, mas o processo deve ser redistribuído a partir daquele ponto."
+                },
+                correctAnswer: "D",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252 CPP",
+                    transcription: "(Contexto do Art. 252 - Impedimento / Caráter Objetivo)",
+                    justification: "O impedimento (Art. 252, p. 2 PDF), por ter \"CARÁTER OBJETIVO\" (p. 4 PDF) e violar o princípio do juiz natural, é matéria de ordem pública que gera nulidade absoluta (D), diferentemente da suspeição (B).",
+                    page: "p. 2 e 4 (PDF)"
+                }
+            },
+            {
+                questionNumber: 92,
+                question: "Qual a consequência se um juiz suspeito (Art. 254) proferir uma decisão, e a suspeição não for arguida no momento oportuno pela parte interessada?",
+                options: {
+                    A: "A decisão torna-se válida pela preclusão, pois a suspeição gera nulidade relativa.",
+                    B: "A decisão é nula (nulidade absoluta), podendo ser arguida mesmo após o trânsito em julgado.",
+                    C: "A decisão é inexistente.",
+                    D: "A decisão é válida, mas o juiz pode ser responsabilizado administrativamente.",
+                    E: "O processo deve ser reaberto para que a parte possa arguir a suspeição.",
+                    F: "A decisão é válida, e a suspeição não pode mais ser alegada."
+                },
+                correctAnswer: "A",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254 CPP",
+                    transcription: "(Contexto do Art. 254 - Suspeição / Caráter Subjetivo / PODERÁ ser recusado)",
+                    justification: "A suspeição (Art. 254, p. 3 PDF), por ter \"CARÁTER SUBJETIVO\" (p. 4 PDF) e \"PODERÁ ser recusado\" (p. 3 PDF), gera nulidade relativa (A), que deve ser arguida na primeira oportunidade, sob pena de preclusão.",
+                    page: "p. 3 e 4 (PDF)"
+                }
+            },
+            {
+                questionNumber: 93,
+                question: "O Promotor de Justiça pode recusar um juiz por suspeição (ex: amizade íntima com o réu)?",
+                options: {
+                    A: "Não, a recusa por suspeição é faculdade exclusiva da defesa.",
+                    B: "Sim, o Art. 254 permite a recusa por \"qualquer das partes\", incluindo o Ministério Público.",
+                    C: "Não, o MP só pode arguir impedimento (Art. 252).",
+                    D: "Sim, mas apenas se a suspeição for baseada em inimizade capital com o promotor.",
+                    E: "Não, o MP deve apenas comunicar a suspeita ao Tribunal para providências.",
+                    F: "Sim, mas o prazo para o MP recusar é menor que o da defesa."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 254 CPP",
+                    transcription: "Art. 254. O juiz dar-se-á por SUSPEITO, e, se não o fizer, PODERÁ ser recusado por <span class=\"highlight-article\">qualquer das partes</span>:",
+                    justification: "O Art. 254 (p. 3 PDF) é expresso ao autorizar a recusa por \"qualquer das partes\" (B), o que inclui o Ministério Público (parte da acusação) e a defesa.",
+                    page: "p. 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 94,
+                question: "Se o réu pobre (assistido por defensor dativo) for absolvido, ele ainda será obrigado a pagar os honorários do defensor dativo (Art. 263, parágrafo único)?",
+                options: {
+                    A: "Sim, a obrigação independe do resultado do processo.",
+                    B: "Não, a absolvição isenta o réu do pagamento.",
+                    C: "A obrigação existe, mas só se aplica ao réu que NÃO FOR POBRE; sendo pobre, é isento.",
+                    D: "Sim, mas apenas metade do valor arbitrado.",
+                    E: "Não, pois os honorários serão pagos pelo Estado.",
+                    F: "A decisão sobre o pagamento ficará a critério do juiz, mesmo sendo o réu pobre."
+                },
+                correctAnswer: "C",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 263, Parágrafo único CPP",
+                    transcription: "Art. 263. [...] Parágrafo único. O acusado, que <span class=\"highlight-article\">NÃO FOR POBRE</span>, será <span class=\"highlight-article\">obrigado a pagar</span> os honorários do defensor dativo...",
+                    justification: "O Art. 263, parágrafo único (p. 8 PDF), impõe a obrigação de pagamento apenas ao réu \"que NÃO FOR POBRE\" (C). Sendo o réu pobre (como no caso, assistido por dativo), ele é isento do pagamento, que será feito pelo Estado (E). A alternativa C é a mais precisa ao citar a letra da lei.",
+                    page: "p. 8 (PDF)"
+                }
+            },
+            {
+                questionNumber: 95,
+                question: "O advogado constituído que renuncia ao mandato deve continuar a representar o cliente?",
+                options: {
+                    A: "Não, a renúncia tem efeito imediato.",
+                    B: "Sim, deve continuar por prazo indeterminado até que o cliente constitua novo advogado.",
+                    C: "Sim, durante os 10 (dez) dias seguintes à notificação da renúncia, salvo se for substituído antes.",
+                    D: "Não, mas deve comunicar a renúncia ao juiz e ao cliente.",
+                    E: "Sim, mas apenas para atos urgentes, por 5 dias.",
+                    F: "Não, a responsabilidade cessa com o protocolo da petição de renúncia."
+                },
+                correctAnswer: "D",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 265 CPP (Interpretação)",
+                    transcription: "Art. 265. O defensor <span class=\"highlight-article\">NÃO PODERÁ abandonar</span> o processo sem justo motivo, <span class=\"highlight-article\">PREVIAMENTE</span> comunicado ao juiz...",
+                    justification: "Embora o prazo de 10 dias (C) seja do Estatuto da OAB (não presente no PDF), o Art. 265 (p. 9 PDF) exige que o defensor comunique previamente o juiz e o cliente (D) antes de deixar o processo (seja por abandono ou renúncia), para evitar que o réu fique indefeso (Art. 261).",
+                    page: "p. 9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 96,
+                question: "A suspeição de um perito judicial (por exemplo, por amizade íntima com uma das partes) segue as mesmas regras do Art. 254 e pode ser arguida pelas partes?",
+                options: {
+                    A: "Não, peritos não estão sujeitos a suspeição, apenas a impedimento.",
+                    B: "Sim, as regras de suspeição dos juízes aplicam-se aos peritos por analogia ou extensão.",
+                    C: "Não, a imparcialidade do perito é aferida apenas por sua qualificação técnica.",
+                    D: "Sim, mas apenas as causas de suspeição objetivas (parentesco, interesse), não as subjetivas (amizade).",
+                    E: "Não, eventual parcialidade do perito deve ser questionada na impugnação ao laudo.",
+                    F: "Sim, mas apenas o juiz pode reconhecer a suspeição do perito, não as partes."
+                },
+                correctAnswer: "B",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252, I e 254 CPP (Interpretação)",
+                    transcription: "Art. 252, I: ...parente... <span class=\"highlight-article\">perito</span>; (Art. 254: Suspeição)",
+                    justification: "Embora o Art. 274 (p. 10 PDF) estenda a suspeição apenas a serventuários/funcionários, o perito (mencionado no Art. 252, I, como \"auxiliar da justiça\", p. 2 PDF) também deve ser imparcial, aplicando-se a ele, por analogia (B), as causas de suspeição (Art. 254).",
+                    page: "p. 2 e 3 (PDF)"
+                }
+            },
+            {
+                questionNumber: 97,
+                question: "O juiz pode determinar a condução coercitiva de uma testemunha que, regularmente intimada, falta à audiência sem justificativa?",
+                options: {
+                    A: "Não, a condução coercitiva é inconstitucional para testemunhas.",
+                    B: "Sim, a condução coercitiva de testemunha faltosa é prevista no CPP (embora não nos artigos do escopo, é poder implícito do juiz para instrução).",
+                    C: "Não, o juiz deve apenas aplicar multa e seguir o processo.",
+                    D: "Sim, mas apenas se o Ministério Público requerer.",
+                    E: "Não, o juiz deve redesignar a audiência e intimar novamente.",
+                    F: "Sim, mas apenas em processos do Tribunal do Júri."
+                },
+                correctAnswer: "B",
+                category: "Juiz (Poderes)",
+                explanation: {
+                    article: "Art. 461, § 1º CPP (Análogo)",
+                    transcription: "Art. 461. [...] § 1º Se, intimada, a testemunha não comparecer, o juiz presidente SUSPENDERÁ os trabalhos e mandará <span class=\"highlight-article\">conduzi-la</span> OU adiará o julgamento... ordenando a sua <span class=\"highlight-article\">condução</span>.",
+                    justification: "O Art. 461, § 1º (p. 57 PDF), referente ao Júri, prevê expressamente que se a testemunha intimada por mandado não comparecer, o juiz mandará \"conduzi-la\" (condução coercitiva), poder que se estende à instrução comum (B) como parte do poder de direção do processo (Art. 251).",
+                    page: "p. 57 (PDF) (contexto Art. 251)"
+                }
+            },
+            {
+                questionNumber: 98,
+                question: "A atuação de um juiz absolutamente incompetente (ex: Juiz Estadual julgando crime federal) pode ser comparada, em termos de gravidade da nulidade, com a atuação de um juiz impedido (Art. 252)?",
+                options: {
+                    A: "Sim, ambas geram nulidade absoluta.",
+                    B: "Não, a incompetência absoluta é mais grave que o impedimento.",
+                    C: "Não, o impedimento é mais grave que a incompetência absoluta.",
+                    D: "Não, a incompetência absoluta gera nulidade relativa, enquanto o impedimento gera nulidade absoluta.",
+                    E: "Sim, ambas geram nulidade relativa, dependendo de prejuízo.",
+                    F: "Não, a incompetência absoluta pode ser sanada, o impedimento não."
+                },
+                correctAnswer: "A",
+                category: "Impedimento/Suspeição",
+                explanation: {
+                    article: "Art. 252 CPP (Interpretação)",
+                    transcription: "(Contexto do Art. 252 - Impedimento / Caráter Objetivo)",
+                    justification: "Tanto a incompetência absoluta (violação do juiz natural) quanto o impedimento (Art. 252, violação da imparcialidade objetiva, p. 4 PDF) são matérias de ordem pública que geram nulidade absoluta (A).",
+                    page: "p. 2 e 4 (PDF)"
+                }
+            },
+            {
+                questionNumber: 99,
+                question: "Se o réu, advogado em causa própria (Art. 263), decide abandonar o processo (Art. 265), quais as consequências?",
+                options: {
+                    A: "Apenas multa (Art. 264), pois é considerado como advogado nomeado.",
+                    B: "O juiz nomeará defensor dativo e comunicará a OAB.",
+                    C: "O processo será suspenso até que ele retorne.",
+                    D: "Ele será considerado revel, e o processo seguirá sem defensor.",
+                    E: "As mesmas de qualquer defensor: comunicação à OAB e nomeação de substituto (se necessário).",
+                    F: "Crime de desobediência."
+                },
+                correctAnswer: "B",
+                category: "Acusado e Defensor",
+                explanation: {
+                    article: "Art. 261, 263, 265 CPP",
+                    transcription: "Art. 261. <span class=\"highlight-article\">NENHUM acusado</span>... será processado ou julgado <span class=\"highlight-article\">SEM</span> defensor. (Art. 263: ...<span class=\"highlight-article\">a si mesmo defender-se</span>...) (Art. 265: O defensor <span class=\"highlight-article\">NÃO PODERÁ abandonar</span>... sob pena de <span class=\"highlight-article\">infração disciplinar</span>...)",
+                    justification: "Ao atuar em causa própria (Art. 263, p. 8 PDF), o réu-advogado assume o múnus de defensor. Se abandonar o processo (Art. 265, p. 9 PDF), o juiz deve garantir o Art. 261 (não julgar sem defensor), nomeando um dativo/público (B), além de comunicar a OAB pela infração disciplinar.",
+                    page: "p. 8-9 (PDF)"
+                }
+            },
+            {
+                questionNumber: 100,
+                question: "A extensão das regras de suspeição aos funcionários da justiça (Art. 274) abrange também os estagiários de direito que atuam no cartório?",
+                options: {
+                    A: "Sim, pois são considerados funcionários para esse fim.",
+                    B: "Não, pois não são servidores públicos concursados.",
+                    C: "Sim, mas apenas se tiverem poder de decisão em algum ato.",
+                    D: "Não, a regra é restrita a escreventes, oficiais e contadores titulares.",
+                    E: "Sim, se a suspeição for por parentesco, mas não por amizade/inimizade.",
+                    F: "Não, pois a responsabilidade pelos atos do estagiário é do supervisor."
+                },
+                correctAnswer: "A",
+                category: "Auxiliares da Justiça",
+                explanation: {
+                    article: "Art. 274 CPP",
+                    transcription: "Art. 274. As prescrições sobre <span class=\"highlight-article\">SUSPEIÇÃO</span>... estendem-se aos SERVENTUÁRIOS e <span class=\"highlight-article\">funcionários da justiça</span>...",
+                    justification: "O Art. 274 (p. 10 PDF) usa o termo \"funcionários da justiça\" de forma ampla, abrangendo não apenas servidores concursados (B), mas todos que ali atuam sob a fé pública e praticam atos processuais, incluindo estagiários (A), para garantir a imparcialidade dos atos.",
+                    page: "p. 10 (PDF)"
+                }
+            }
+        ];
+
+
+        // --- Elementos do DOM e Variáveis de Estado (como no 'Codigo 4') ---
+        const loadingEl = document.getElementById('loading');
+        const quizContainerEl = document.getElementById('quiz-container');
+        const finishBtnEl = document.getElementById('finish-btn');
+        const finishButtonContainerEl = document.getElementById('finish-button-container');
+        const resultsContainerEl = document.getElementById('results-container');
+        const correctCountEl = document.getElementById('correct-count');
+        const incorrectCountEl = document.getElementById('incorrect-count');
+        const percentageEl = document.getElementById('percentage');
+        const timeTakenEl = document.getElementById('time-taken');
+        const avgTimeEl = document.getElementById('avg-time');
+        const wrongAnswersContentEl = document.getElementById('wrong-answers-content');
+        const strengthsWeaknessesEl = document.getElementById('strengths-weaknesses');
+        const progressTextEl = document.getElementById('progress-text');
+        const reviewTableBodyEl = document.getElementById('review-table-body');
+        const restartBtnEl = document.getElementById('restart-btn');
+
+
+        let userAnswers = {}; // { index: "opcao" }
+        let questionTimers = {}; // { index: tempo_ms }
+        let currentQuestionStartTime;
+        let score = { correct: 0, incorrect: 0 };
+        let startTime;
+        let performanceChart;
+        let answeredCount = 0;
+        let quizStartTimeSet = false;
+
+
+       // --- Função renderQuiz (adaptada para A-F) ---
+       function renderQuiz() {
+            quizContainerEl.innerHTML = '';
+            quizData.forEach((q, index) => {
+                const questionElement = document.createElement('div');
+                questionElement.className = 'bg-white p-5 sm:p-6 rounded-lg shadow border border-gray-200';
+                questionElement.id = `question-${index}`;
+
+                const options = q.options; // Mantém a ordem original A-F
+
+                let optionsHTML = '';
+                // Ensure options are rendered in A, B, C, D, E, F order
+                const optionKeys = Object.keys(options).sort();
+                for (const key of optionKeys) {
+                    optionsHTML += `
+                        <button class="option-btn" data-question-index="${index}" data-option-key="${key}">
+                            <span class="font-semibold mr-2">${key})</span> ${options[key]}
+                        </button>
+                    `;
+                }
+
+                // Monta o HTML da questão e da explicação
+                questionElement.innerHTML = `
+                    <p class="text-base sm:text-lg font-medium leading-relaxed mb-4"><span class="font-bold">${q.questionNumber}.</span> ${q.question}</p>
+                    <div class="options-container mt-4 space-y-1">
+                        ${optionsHTML}
+                    </div>
+                    <!-- Área para exibir a explicação -->
+                    <div id="explanation-${index}" class="explanation">
+                        <div class="p-4 space-y-2 text-sm sm:text-base">
+                            <p><strong class="text-gray-900">(1) Resposta Correta:</strong> <span class="font-bold text-green-700">${q.correctAnswer}</span> - ${q.options[q.correctAnswer]}</p>
+                            ${q.explanation.article ? `<p><strong class="text-gray-900">(2) Artigo de Lei:</strong> ${q.explanation.article}</p>` : ''}
+                            ${q.explanation.transcription ? `<p class="font-mono text-xs sm:text-sm bg-gray-100 p-2 rounded border border-gray-200"><strong class="text-gray-900 font-sans text-sm sm:text-base block mb-1">(3) Transcrição do Artigo:</strong> ${q.explanation.transcription}</p>` : ''}
+                            <p><strong class="text-gray-900">(4) Justificativa:</strong> ${q.explanation.justification}</p>
+                            ${q.explanation.page ? `<p class="text-xs text-gray-500"><strong class="text-gray-900">(5) Página de referência:</strong> ${q.explanation.page}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+                quizContainerEl.appendChild(questionElement);
+            });
+
+            loadingEl.classList.add('hidden');
+            quizContainerEl.classList.remove('hidden');
+            finishButtonContainerEl.classList.remove('hidden');
+
+            if (!quizStartTimeSet) {
+                 startTime = new Date();
+                 currentQuestionStartTime = new Date();
+                 quizStartTimeSet = true;
+            }
+        }
+
+        // --- Função updateProgress (como no 'Codigo 4') ---
+        function updateProgress() {
+            answeredCount = Object.keys(userAnswers).length;
+            progressTextEl.textContent = `Respondido ${answeredCount} de ${quizData.length} questões.`;
+            finishBtnEl.disabled = answeredCount !== quizData.length;
+             if (!finishBtnEl.disabled) {
+                 progressTextEl.textContent = 'Todas as questões respondidas. Clique em finalizar.';
+             }
+        }
+
+        // --- Event listener para cliques nas opções (como no 'Codigo 4') ---
+        quizContainerEl.addEventListener('click', (e) => {
+            const button = e.target.closest('.option-btn');
+            if (button && !button.classList.contains('disabled')) {
+                const questionIndex = parseInt(button.dataset.questionIndex, 10);
+                const selectedOptionKey = button.dataset.optionKey;
+
+                // Only register the first answer
+                if (userAnswers.hasOwnProperty(questionIndex)) return;
+
+                 // Record time taken for this question
+                 if (currentQuestionStartTime) {
+                    const questionEndTime = new Date();
+                    const questionTime = questionEndTime - currentQuestionStartTime;
+                    questionTimers[questionIndex] = questionTime;
+                 }
+
+                userAnswers[questionIndex] = selectedOptionKey;
+                const questionData = quizData[questionIndex];
+                const optionsContainer = button.closest('.options-container');
+                const allOptionButtons = optionsContainer.querySelectorAll('.option-btn');
+
+                // Disable all buttons and show the correct answer
+                allOptionButtons.forEach(btn => {
+                    btn.classList.add('disabled');
+                    if (btn.dataset.optionKey === questionData.correctAnswer) {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                // Mark the selected button as incorrect if wrong
+                if (selectedOptionKey === questionData.correctAnswer) {
+                    score.correct++;
+                } else {
+                    score.incorrect++;
+                    button.classList.remove('correct'); // Just in case (shouldn't happen)
+                    button.classList.add('incorrect-selected');
+                }
+
+                // Show explanation
+                document.getElementById(`explanation-${questionIndex}`).classList.add('show');
+                updateProgress();
+
+                 // Start timer for the next question if quiz is not finished
+                 if (Object.keys(userAnswers).length < quizData.length) {
+                    currentQuestionStartTime = new Date();
+                 } else {
+                     currentQuestionStartTime = null; // Quiz finished
+                 }
+            }
+        });
+
+       // --- Função analyzePerformance (como no 'Codigo 4') ---
+        function analyzePerformance() {
+            const categoryPerformance = {};
+
+            // Initialize categories
+            quizData.forEach(q => {
+                const category = q.category || 'Outros'; // Default category if undefined
+                if (!categoryPerformance[category]) {
+                    categoryPerformance[category] = { correct: 0, total: 0, time: 0 };
+                }
+            });
+
+            // Populate performance data
+            quizData.forEach((q, index) => {
+                if (userAnswers.hasOwnProperty(index)) {
+                    const category = q.category || 'Outros';
+                    categoryPerformance[category].total++;
+                    categoryPerformance[category].time += questionTimers[index] || 0; // Sum time in ms
+                    if (userAnswers[index] === q.correctAnswer) {
+                        categoryPerformance[category].correct++;
+                    }
+                }
+            });
+
+            // Prepare data for the chart and text analysis
+            const labels = Object.keys(categoryPerformance).filter(cat => categoryPerformance[cat].total > 0).sort();
+            const dataPercentages = labels.map(label => {
+                const cat = categoryPerformance[label];
+                return (cat.correct / cat.total) * 100;
+            });
+
+            // --- Geração do texto de Pontos Fortes/Fracos ---
+            let strengthsHTML = '<p class="font-semibold text-green-700 mb-1">Pontos Fortes (>= 70% de acerto):</p><ul class="list-disc list-inside text-gray-700 space-y-1">';
+            let weaknessesHTML = '<p class="font-semibold text-red-700 mt-4 mb-1">Pontos a Melhorar (< 70% de acerto):</p><ul class="list-disc list-inside text-gray-700 space-y-1">';
+            let hasStrengths = false;
+            let hasWeaknesses = false;
+
+            labels.forEach((label, i) => {
+                const percentage = dataPercentages[i];
+                const cat = categoryPerformance[label];
+                const avgTimeSeconds = cat.total > 0 ? (cat.time / cat.total / 1000).toFixed(1) : 'N/A';
+                const itemHTML = `<li><strong>${label}:</strong> ${percentage.toFixed(0)}% (${cat.correct}/${cat.total}) - Tempo médio: ${avgTimeSeconds}s</li>`;
+
+                if (percentage >= 70) {
+                    strengthsHTML += itemHTML;
+                    hasStrengths = true;
+                } else {
+                    weaknessesHTML += itemHTML;
+                    hasWeaknesses = true;
+                }
+            });
+            strengthsHTML += '</ul>';
+            weaknessesHTML += '</ul>';
+            if (!hasStrengths) strengthsHTML = '<p class="text-gray-600">Nenhum tópico com 70% ou mais de acerto.</p>';
+            if (!hasWeaknesses) weaknessesHTML = '<p class="mt-4 text-gray-600">Parabéns! Nenhum tópico com menos de 70% de acerto.</p>';
+            strengthsWeaknessesEl.innerHTML = strengthsHTML + weaknessesHTML;
+
+            // --- Geração do Gráfico de Barras ---
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            if (performanceChart) {
+                performanceChart.destroy();
+            }
+            performanceChart = new Chart(ctx, {
+                type: 'bar', // Using bar chart as requested
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '% de Acerto',
+                        data: dataPercentages,
+                        backgroundColor: dataPercentages.map(p => p >= 70 ? 'rgba(34, 197, 94, 0.6)' : 'rgba(239, 68, 68, 0.6)'), // Green for >= 70%, Red otherwise
+                        borderColor: dataPercentages.map(p => p >= 70 ? 'rgba(22, 163, 74, 1)' : 'rgba(220, 38, 38, 1)'),
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                     indexAxis: 'y', // Makes the bar chart horizontal for better label readability
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { // Percentage axis
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '%'; // Add '%' symbol
+                                }
+                            }
+                        },
+                         y: { // Category axis
+                            ticks: {
+                                autoSkip: false // Ensure all category labels are shown
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // No need for legend with only one dataset
+                        },
+                        tooltip: {
+                             callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    const value = context.parsed.x; // Use 'x' for horizontal bars
+                                    const categoryLabel = context.label;
+                                    const categoryData = categoryPerformance[categoryLabel];
+                                    return `${categoryLabel}: ${value.toFixed(1)}% (${categoryData.correct}/${categoryData.total})`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+
+       // --- Event listener para o botão "Finalizar" (como no 'Codigo 4') ---
+        finishBtnEl.addEventListener('click', () => {
+             // Double-check if all questions are answered
+             if (Object.keys(userAnswers).length < quizData.length) return;
+
+            const endTime = new Date();
+             if (!startTime) startTime = endTime; // Set start time if it wasn't set (e.g., page reload simulation)
+            const timeDiff = endTime - startTime;
+            const totalSeconds = Math.max(0, Math.floor(timeDiff / 1000)); // Ensure non-negative
+            const seconds = totalSeconds % 60;
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const hours = Math.floor(totalMinutes / 60);
+            const displayMinutes = totalMinutes % 60;
+
+            // (1) e (2) Acertos, Erros e Percentual
+            correctCountEl.textContent = score.correct;
+            incorrectCountEl.textContent = score.incorrect;
+            const percentage = answeredCount > 0 ? ((score.correct / answeredCount) * 100) : 0;
+            percentageEl.textContent = `${percentage.toFixed(1)}%`;
+
+            // (4) Tempo Total e Médio
+            timeTakenEl.textContent = `${hours.toString().padStart(2, '0')}:${displayMinutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            avgTimeEl.textContent = answeredCount > 0 ? (totalSeconds / answeredCount).toFixed(1) : '0.0';
+
+            // Clear previous results and prepare new ones
+            wrongAnswersContentEl.innerHTML = '';
+            reviewTableBodyEl.innerHTML = ''; // Clear table body
+            let reviewHTML = '';
+            let hasWrongAnswers = false;
+            let tableHTML = '';
+
+
+            // (3) e (6) Geração da Revisão de Erros e da Tabela Resumo
+            quizData.forEach((q, index) => {
+                const userAnswerKey = userAnswers[index];
+                const isCorrect = userAnswerKey === q.correctAnswer;
+                const questionTimeMs = questionTimers[index] || 0;
+                const questionTimeInSeconds = (questionTimeMs / 1000).toFixed(1);
+                // Handle cases where a question might not have been answered (though button logic prevents this)
+                const userAnswerText = userAnswerKey ? `${userAnswerKey}) ${q.options[userAnswerKey]}` : '<span class="text-gray-500 italic">Não respondida</span>';
+                const correctAnswerText = `${q.correctAnswer}) ${q.options[q.correctAnswer]}`;
+                // Truncate long question text for the table
+                const questionStartText = q.question.substring(0, 80) + (q.question.length > 80 ? '...' : '');
+                const category = q.category || 'N/A';
+
+
+                // Geração da linha da tabela (item 6)
+                 tableHTML += `
+                    <tr class="${isCorrect ? 'bg-green-50/30' : 'bg-red-50/30'}">
+                        <!-- (A) Pergunta -->
+                        <td class="px-4 py-2 text-gray-800">${q.questionNumber}. ${questionStartText}</td>
+                        <!-- (B) Resposta Assinalada e Correta -->
+                        <td class="px-4 py-2 ${isCorrect ? 'text-gray-800' : 'incorrect-text'}">${userAnswerText}</td>
+                        <td class="px-4 py-2 correct-text">${correctAnswerText}</td>
+                        <!-- (C) Acertou -->
+                        <td class="px-4 py-2 text-center">${isCorrect ? '<span class="text-green-600 font-bold">✔</span>' : '<span class="text-red-600 font-bold">✖</span>'}</td>
+                        <!-- (D) Tópico -->
+                         <td class="px-4 py-2 text-gray-600">${category}</td>
+                    </tr>
+                `;
+
+
+                // Geração da revisão de erro (item 3)
+                if (userAnswerKey && !isCorrect) {
+                    hasWrongAnswers = true;
+                    reviewHTML += `
+                        <div class="my-4 p-4 border border-red-200 rounded-lg bg-red-50/50 text-sm sm:text-base">
+                            <!-- (A) Questão -->
+                            <p class="font-semibold text-gray-900 mb-2">${q.questionNumber}. ${q.question}</p>
+                            <!-- (B) Respostas -->
+                            <p class="mt-2 text-red-700"><strong>Sua resposta (${userAnswerKey}):</strong> ${q.options[userAnswerKey]}</p>
+                            <p class="mt-1 text-green-700"><strong>Resposta correta (${q.correctAnswer}):</strong> ${q.options[q.correctAnswer]}</p>
+                            <div class="mt-3 text-xs sm:text-sm text-gray-800 bg-gray-100 p-3 rounded-md border-l-4 border-red-300 space-y-1">
+                                <!-- (C) Artigo -->
+                                ${q.explanation.article ? `<p><strong>Artigo:</strong> ${q.explanation.article}</p>` : ''}
+                                <!-- (D) Transcrição -->
+                                ${q.explanation.transcription ? `<p><strong>Transcrição:</strong> ${q.explanation.transcription}</p>` : ''}
+                                <!-- (E) Justificativa -->
+                                <p><strong>Justificativa:</strong> ${q.explanation.justification}</p>
+                                ${q.explanation.page ? `<p class="text-xs text-gray-500"><strong>Página:</strong> ${q.explanation.page}</p>` : ''}
+                            </div>
+                             <!-- (F) Tempo -->
+                             <p class="mt-2 text-right text-xs text-gray-500"><strong>Tempo de resolução:</strong> ${questionTimeInSeconds}s</p>
+                        </div>
+                    `;
+                }
+            });
+
+
+
+
+
+
+
+
+            if (!hasWrongAnswers && answeredCount > 0) {
+                 wrongAnswersContentEl.innerHTML = '<p class="text-green-600 font-semibold text-center mt-4">Parabéns! Você acertou todas as questões!</p>';
+                 document.getElementById('wrong-answers-review').classList.add('hidden');
+            } else if (!hasWrongAnswers && answeredCount === 0) { // Should not happen if button works
+                 wrongAnswersContentEl.innerHTML = '<p class="text-gray-600 font-semibold text-center mt-4">Você não respondeu nenhuma questão.</p>';
+                 document.getElementById('wrong-answers-review').classList.add('hidden');
+            } else {
+                 wrongAnswersContentEl.innerHTML = reviewHTML;
+                 document.getElementById('wrong-answers-review').classList.remove('hidden');
+            }
+
+
+
+
+            reviewTableBodyEl.innerHTML = tableHTML; // Preenche a tabela resumo
+
+
+
+
+            // Exibe resultados e oculta quiz
+            resultsContainerEl.classList.remove('hidden');
+            quizContainerEl.classList.add('hidden');
+            finishButtonContainerEl.classList.add('hidden');
+
+
+
+
+            // (5) Gera análise de desempenho (gráfico + texto)
+            analyzePerformance();
+
+
+
+
+            // Rola para os resultados
+            window.scrollTo({ top: resultsContainerEl.offsetTop - 30, behavior: 'smooth' });
+        });
+
+
+
+
+         // --- Event listener para o botão "Reiniciar" (como no 'Codigo 3') ---
+        restartBtnEl.addEventListener('click', () => {
+            userAnswers = {};
+            questionTimers = {};
+            currentQuestionStartTime = null;
+            score = { correct: 0, incorrect: 0 };
+            startTime = null;
+            answeredCount = 0;
+            quizStartTimeSet = false;
+
+
+
+
+            resultsContainerEl.classList.add('hidden');
+            quizContainerEl.classList.add('hidden');
+            finishButtonContainerEl.classList.add('hidden');
+            loadingEl.classList.remove('hidden');
+
+
+
+
+            if (performanceChart) {
+                performanceChart.destroy();
+                performanceChart = null;
+            }
+
+
+
+
+            wrongAnswersContentEl.innerHTML = '';
+            reviewTableBodyEl.innerHTML = '';
+            strengthsWeaknessesEl.innerHTML = '';
+
+
+
+
+            setTimeout(() => { // Simula recarregamento
+                 renderQuiz();
+                 updateProgress();
+            }, 300);
+
+
+
+
+             window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+
+
+
+        // --- Inicialização do Quiz (como no 'Codigo 3') ---
+        document.addEventListener('DOMContentLoaded', () => {
+             setTimeout(() => {
+                renderQuiz();
+                updateProgress();
+             }, 500);
+        });
+
+
+
+
+    </script>
+</body>
+</html>
+
